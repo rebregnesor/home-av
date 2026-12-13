@@ -182,7 +182,7 @@ def write_project():
         '(sym_lib_table\n  (lib (name "spotipi")(type "KiCad")(uri "${KIPRJMOD}/spotipi.kicad_sym")(options "")(descr ""))\n)\n')
 
 
-REF_POS = {"J3": (39.0, 53.3, 1), "J4": (21.0, 53.3, 1), "R2": (6.9, 45.8, 1), "R3": (6.9, 49.0, 1)}
+REF_POS = {"U2": (56.0, 11.4, 0), "J3": (39.0, 53.3, 1), "J4": (21.0, 53.3, 1), "R2": (6.9, 45.8, 1), "R3": (6.9, 49.0, 1)}
 
 
 def place():
