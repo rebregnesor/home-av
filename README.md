@@ -21,6 +21,9 @@ Spotify app ──WiFi──> spotipi (Pi 1 B+, go-librespot) ──HDMI──> 
 | `spotipi/go-librespot/config.yml` | go-librespot config (no credentials) |
 | `spotipi/systemd/` | `go-librespot`, `spotify-gpio`, `cec-playback` services |
 | `spotipi/udev/99-cec.rules` | Makes `/dev/cec0` visible to systemd and starts `cec-playback` |
+| `spotipi/tools/wifitest.sh` | Packet loss vs. packet size: the quickest radio-link check |
+| `spotipi/tools/wifi-watchdog.sh` | Optional escalating WiFi recovery (installed, not enabled) |
+| `docs/spotipi-wifi-debugging.md` | Write-up: dropouts, stutters, undervoltage and what fixed them |
 | `spotipi/boot/config-spotipi.txt` | Lines appended to `/boot/firmware/config.txt` |
 | `esphome/` | ESP32 RS-232 bridge config + protocol codec |
 | `homeassistant/` | Marantz dashboard, overview dashboard, scripts |
@@ -29,7 +32,9 @@ Spotify app ──WiFi──> spotipi (Pi 1 B+, go-librespot) ──HDMI──> 
 ## Hardware
 
 **spotipi**
-- Raspberry Pi 1 Model B+ (ARMv6), Raspberry Pi OS Lite 32-bit, USB WiFi stick
+- Raspberry Pi 1 Model B+ (ARMv6), Raspberry Pi OS Lite 32-bit, overclocked to 900 MHz
+- WiFi: dual-band USB adapter with external antenna, **RTL8812BU** (in-kernel `rtw88_8822bu`, needs `firmware-realtek`), on **5 GHz**
+- Power: **5.1 V supply with a thick, short cable**. A 5.0 V phone charger on a thin 1.5 m micro-USB cable caused undervoltage dips
 - HDMI → Marantz **Game** input (audio via HDMI, `hdmi:CARD=vc4hdmi,DEV=0`)
 - Pi **GPIO17 / pin 11** → ESP32 **GPIO14**, plus a common GND (pin 6)
 
@@ -55,6 +60,7 @@ Spotify app ──WiFi──> spotipi (Pi 1 B+, go-librespot) ──HDMI──> 
    systemctl status go-librespot spotify-gpio cec-playback
    cec-ctl -d /dev/cec0          # expect Logical Address 4 (Playback Device 1)
    vcgencmd get_throttled         # expect throttled=0x0
+   ~/wifitest.sh                  # expect 0% loss at all packet sizes
    ```
 5. Power-cycle TV and Marantz once and confirm the TV still offers the receiver as audio output.
 
@@ -67,6 +73,14 @@ A full SD image backup (`dd` / `rpi-clone`) is the fastest way back; this repo i
 3. Install via USB the first time, OTA afterwards. Adopt the device in Home Assistant.
 
 ## Lessons learned (don't repeat these)
+
+**WiFi dropouts and stutters on the spotipi.** The full story with logs and measurements is in [docs/spotipi-wifi-debugging.md](docs/spotipi-wifi-debugging.md). In short:
+- A tiny 2.4 GHz stick plugged straight into the Pi, next to HDMI and the AV receiver, suffers from **local interference**. Signal strength looks fine (−50 dBm), but full-size frames get lost, so every TLS handshake fails while `ping` works. Test with packet loss vs. size (`wifitest.sh`), not with `ping` alone.
+- The Edimax EW-7811Un's `rtl8192cu` driver hangs after AP changes (scan finds 0 networks; a module reload fixes it). The Pi kernel's `rtl8xxxu` doesn't include its ID (compiled as "untested").
+- NetworkManager gives up after 4 failures by default. Set `connection.autoconnect-retries 0`.
+- `get_throttled` = `0x50005` with 4.8 V on the multimeter is still undervoltage: transmit bursts cause short dips. It's the cable's resistance, not the charger's rating.
+- **Never** use `CPUSchedulingPolicy=rr` on a single-core Pi. It starves the kernel's network processing. `Nice=-10` is enough.
+- Two phones on one Spotify account steal the session from each other ("playback was transferred to …").
 
 **HDMI-CEC / ARC broke when the Pi was running.** With the Pi powered and booted, the Samsung lost the Marantz as audio output and TV volume keys stopped reaching the receiver. Unpowered or halted Pi: fine. Booting the Pi while TV + Marantz were already on: fine. Only TV/AVR start-up with a running Pi failed.
 Cause (most likely): with KMS the kernel owns the CEC block. With no logical address claimed, the Pi still acknowledged CEC polls, so the Marantz couldn't claim address 5 (Audio System) during start-up.

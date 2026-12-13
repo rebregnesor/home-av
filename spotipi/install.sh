@@ -19,7 +19,8 @@ echo "== packages"
 apt-get update
 apt-get install -y git build-essential pkg-config curl \
     libasound2-dev libogg-dev libvorbis-dev libflac-dev libmpg123-dev \
-    v4l-utils python3-gpiozero python3-lgpio
+    v4l-utils python3-gpiozero python3-lgpio \
+    firmware-realtek iw
 
 echo "== Go toolchain (official armv6l build; Debian's is too old)"
 if [[ ! -x /usr/local/go/bin/go ]]; then
@@ -51,8 +52,11 @@ fi
 echo "== systemd + udev"
 install -m 644 "$HERE"/systemd/*.service /etc/systemd/system/
 install -m 644 "$HERE/udev/99-cec.rules" /etc/udev/rules.d/
+install -m 755 "$HERE/tools/wifi-watchdog.sh" /usr/local/bin/wifi-watchdog.sh
+install -o "$USER_NAME" -m 755 "$HERE/tools/wifitest.sh" "$HOME_DIR/wifitest.sh"
 systemctl daemon-reload
 udevadm control --reload
 systemctl enable go-librespot.service spotify-gpio.service cec-playback.service
 
+echo "   wifi-watchdog is installed but not enabled (systemctl enable --now wifi-watchdog if needed)"
 echo "== done. Reboot, then pair from the Spotify app ('Wohnzimmer')."

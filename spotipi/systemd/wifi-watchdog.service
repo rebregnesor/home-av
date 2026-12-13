@@ -1,0 +1,10 @@
+[Unit]
+Description=Escalating WiFi recovery (reconnect, driver reload, USB power cycle)
+After=NetworkManager.service
+
+[Service]
+ExecStart=/usr/local/bin/wifi-watchdog.sh
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

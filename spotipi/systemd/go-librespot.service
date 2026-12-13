@@ -9,6 +9,9 @@ WorkingDirectory=/home/philipp
 ExecStart=/home/philipp/go-librespot/go-librespot --config_dir /home/philipp/.config/go-librespot
 Restart=always
 RestartSec=5
+# Higher CPU share for audio, but still fair. Do NOT use CPUSchedulingPolicy=rr on the
+# single-core Pi 1: it starves ksoftirqd/sshd and breaks networking (missing dealer pongs).
+Nice=-10
 
 [Install]
 WantedBy=multi-user.target
