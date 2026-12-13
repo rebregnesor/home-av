@@ -1,0 +1,16 @@
+# Claims CEC logical address 4 (Playback 1).
+# Without a logical address the vc4 CEC block still acknowledges polls,
+# which blocks the Marantz from claiming address 5 (Audio System) when the
+# TV/AVR power up -> ARC and TV volume control break. See README.
+[Unit]
+Description=Register as CEC playback device
+After=dev-cec0.device
+Requires=dev-cec0.device
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/cec-ctl -d /dev/cec0 --playback --osd-name spotipi
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

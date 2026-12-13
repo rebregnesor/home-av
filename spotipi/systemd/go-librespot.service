@@ -1,0 +1,14 @@
+[Unit]
+Description=go-librespot Spotify Connect receiver
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+User=philipp
+WorkingDirectory=/home/philipp
+ExecStart=/home/philipp/go-librespot/go-librespot --config_dir /home/philipp/.config/go-librespot
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

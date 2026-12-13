@@ -1,0 +1,19 @@
+# go-librespot config -> ~/.config/go-librespot/config.yml
+# Credentials are NOT stored here; zeroconf pairing persists them on the Pi.
+device_name: Wohnzimmer
+device_type: avr
+audio_backend: alsa
+audio_device: hdmi:CARD=vc4hdmi,DEV=0
+audio_buffer_time: 1000000
+bitrate: 320
+normalisation_disabled: false
+external_volume: false
+zeroconf_enabled: true
+credentials:
+  type: zeroconf
+  zeroconf:
+    persist_credentials: true
+server:
+  enabled: true
+  address: localhost
+  port: 3678

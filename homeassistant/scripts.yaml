@@ -1,0 +1,70 @@
+# Scripts for the overview dashboard.
+# Paste into scripts.yaml, or create each one via
+# Settings → Automations & Scenes → Scripts → Add → ⋮ → Edit in YAML
+# (then paste only the part below the script id, without the id line).
+
+alle_lichter_aus:
+  alias: Alle Lichter aus
+  icon: mdi:lightbulb-group-off
+  mode: single
+  sequence:
+    - action: light.turn_off
+      target:
+        entity_id: all
+    - action: switch.turn_off
+      target:
+        entity_id:
+          - switch.relaisdeckenlampenwohnzimmer_l1
+          - switch.relaisdeckenlampenwohnzimmer_l2
+
+heizung_komfort:
+  alias: Heizung Komfort
+  icon: mdi:radiator
+  mode: single
+  sequence:
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.thermostat_wohnzimmer
+      data:
+        temperature: 21
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.thermostat_bad
+      data:
+        temperature: 22
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.thermostat_schlafzimmer
+      data:
+        temperature: 18
+    - action: climate.set_temperature
+      target:
+        entity_id: climate.thermostat_gastezimmer
+      data:
+        temperature: 18
+
+heizung_eco:
+  alias: Heizung Eco
+  icon: mdi:leaf
+  mode: single
+  sequence:
+    - action: climate.set_temperature
+      target:
+        entity_id:
+          - climate.thermostat_wohnzimmer
+          - climate.thermostat_bad
+          - climate.thermostat_schlafzimmer
+          - climate.thermostat_gastezimmer
+      data:
+        temperature: 17
+
+gute_nacht:
+  alias: Gute Nacht
+  icon: mdi:weather-night
+  mode: single
+  sequence:
+    - action: script.alle_lichter_aus
+    - action: cover.close_cover
+      target:
+        entity_id: cover.alle_rollos
+    - action: script.heizung_eco

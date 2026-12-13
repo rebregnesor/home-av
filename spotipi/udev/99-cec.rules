@@ -1,0 +1,2 @@
+# Tag /dev/cec0 for systemd (creates dev-cec0.device) and start the CEC service.
+SUBSYSTEM=="cec", KERNEL=="cec0", TAG+="systemd", ENV{SYSTEMD_WANTS}+="cec-playback.service"

@@ -1,0 +1,230 @@
+# Home Assistant dashboard: Marantz remote
+# Settings → Dashboards → + Add dashboard → "New dashboard from scratch"
+# → open it → ✏️ → ⋮ → Raw configuration editor → paste this.
+# (Or paste only the view under "views:" into an existing dashboard.)
+
+views:
+  - title: Marantz
+    path: marantz
+    icon: mdi:audio-video
+    type: sections
+    max_columns: 3
+    badges:
+      - type: entity
+        entity: switch.marantz_bridge_power
+        name: Receiver
+      - type: entity
+        entity: sensor.marantz_bridge_input_reported
+        name: Input
+      - type: entity
+        entity: sensor.marantz_bridge_sound_mode_reported
+        name: Mode
+    sections:
+      # ─────────────── Remote ───────────────
+      - type: grid
+        cards:
+          - type: heading
+            heading: Fernbedienung
+            heading_style: title
+            icon: mdi:remote
+          - type: tile
+            entity: switch.marantz_bridge_power
+            name: Power
+            features:
+              - type: toggle
+            features_position: bottom
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: number.marantz_bridge_volume
+            name: Lautstärke
+            features:
+              - type: numeric-input
+                style: slider
+            features_position: bottom
+            grid_options:
+              columns: 12
+          - type: button
+            entity: button.marantz_bridge_volume_down
+            name: Leiser
+            icon: mdi:volume-minus
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.marantz_bridge_volume_down
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: button
+            entity: switch.marantz_bridge_mute
+            name: Stumm
+            icon: mdi:volume-off
+            show_state: true
+            tap_action:
+              action: toggle
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: button
+            entity: button.marantz_bridge_volume_up
+            name: Lauter
+            icon: mdi:volume-plus
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.marantz_bridge_volume_up
+            grid_options:
+              columns: 4
+              rows: 2
+          - type: tile
+            entity: select.marantz_bridge_input
+            name: Eingang
+            features:
+              - type: select-options
+            features_position: bottom
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: select.marantz_bridge_sound_mode
+            name: Klangmodus
+            features:
+              - type: select-options
+            features_position: bottom
+            grid_options:
+              columns: 12
+
+      # ─────────────── Audyssey & dynamics ───────────────
+      - type: grid
+        cards:
+          - type: heading
+            heading: Audyssey & Dynamik
+            heading_style: title
+            icon: mdi:equalizer
+          - type: tile
+            entity: select.marantz_bridge_multeq
+            name: MultEQ
+            features:
+              - type: select-options
+            features_position: bottom
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: switch.marantz_bridge_dynamic_eq
+            name: Dynamic EQ
+            features:
+              - type: toggle
+            features_position: bottom
+          - type: tile
+            entity: select.marantz_bridge_reference_level_offset
+            name: Ref. Level Offset
+            features:
+              - type: select-options
+            features_position: bottom
+          - type: tile
+            entity: select.marantz_bridge_dynamic_volume
+            name: Dynamic Volume
+            features:
+              - type: select-options
+            features_position: bottom
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: select.marantz_bridge_dynamic_compression
+            name: Dynamikkompression (Dolby/DTS)
+            features:
+              - type: select-options
+            features_position: bottom
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: switch.marantz_bridge_cinema_eq
+            name: Cinema EQ
+            features:
+              - type: toggle
+            features_position: bottom
+            grid_options:
+              columns: 12
+
+      # ─────────────── Levels & tone ───────────────
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pegel & Klang
+            heading_style: title
+            icon: mdi:tune-vertical
+          - type: tile
+            entity: number.marantz_bridge_center_level
+            name: Center
+            features:
+              - type: numeric-input
+                style: buttons
+            features_position: bottom
+          - type: tile
+            entity: number.marantz_bridge_subwoofer_level
+            name: Subwoofer
+            features:
+              - type: numeric-input
+                style: buttons
+            features_position: bottom
+          - type: tile
+            entity: number.marantz_bridge_lfe_level
+            name: LFE
+            features:
+              - type: numeric-input
+                style: buttons
+            features_position: bottom
+          - type: tile
+            entity: number.marantz_bridge_audio_delay
+            name: Audio Delay
+            features:
+              - type: numeric-input
+                style: buttons
+            features_position: bottom
+          - type: tile
+            entity: switch.marantz_bridge_tone_control
+            name: Klangregelung
+            features:
+              - type: toggle
+            features_position: bottom
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: number.marantz_bridge_bass
+            name: Bass
+            features:
+              - type: numeric-input
+                style: buttons
+            features_position: bottom
+          - type: tile
+            entity: number.marantz_bridge_treble
+            name: Höhen
+            features:
+              - type: numeric-input
+                style: buttons
+            features_position: bottom
+
+      # ─────────────── Diagnostics ───────────────
+      - type: grid
+        cards:
+          - type: heading
+            heading: Diagnose
+            heading_style: subtitle
+            icon: mdi:wrench
+          - type: entities
+            entities:
+              - entity: text.marantz_bridge_command
+                name: Befehl senden
+              - entity: sensor.marantz_bridge_last_reply
+                name: Letzte Antwort
+              - entity: button.marantz_bridge_refresh
+                name: Alles neu abfragen
+              - entity: sensor.marantz_bridge_rssi
+              - entity: sensor.marantz_bridge_uptime
+              - entity: sensor.marantz_bridge_temperature
+              - entity: sensor.marantz_bridge_humidity
+            grid_options:
+              columns: 12

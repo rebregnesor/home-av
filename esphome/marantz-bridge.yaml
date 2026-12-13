@@ -1,0 +1,537 @@
+# Marantz SR5011 RS-232 bridge — full remote control for Home Assistant
+#
+# Files (both in the ESPHome config folder, /config/esphome/):
+#   marantz-bridge.yaml   – this file (wiring of entities)
+#   marantz_protocol.h    – protocol codec (parsing / encoding, no I/O)
+#
+# Secrets live in secrets.yaml (see secrets.yaml.example), never in git.
+
+esphome:
+  name: marantz-bridge
+  friendly_name: Marantz-Bridge
+  includes:
+    - marantz_protocol.h
+  on_boot:
+    priority: -100
+    then:
+      - delay: 5s
+      - script.execute: query_all
+
+esp32:
+  board: esp32dev
+
+logger:
+  level: DEBUG
+
+api:
+  encryption:
+    key: !secret marantz_api_key
+
+ota:
+  - platform: esphome
+    password: !secret marantz_ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+  output_power: 20dB
+  ap:
+    ssid: "Marantz-Bridge Fallback"
+    password: !secret marantz_fallback_password
+
+captive_portal:
+
+# ---------------------------------------------------------------------------
+# Hardware
+# ---------------------------------------------------------------------------
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+
+uart:
+  id: avr
+  tx_pin: GPIO17        # ← CHECK: transceiver T1IN (match your live config)
+  rx_pin: GPIO16        # ← CHECK: transceiver R1OUT (match your live config)
+  baud_rate: 9600
+  debug:
+    direction: BOTH
+    dummy_receiver: true
+    after:
+      delimiter: "\r"
+    sequence:
+      - lambda: |-
+          UARTDebug::log_string(direction, bytes);
+          if (direction != esphome::uart::UART_DIRECTION_RX) return;
+
+          const std::string line(bytes.begin(), bytes.end());
+          const auto msg = marantz::parse(line);
+          id(last_reply).publish_state(marantz::strip(line));
+
+          float f;
+          using marantz::Field;
+          switch (msg.field) {
+            case Field::Power:
+              id(power).publish_state(msg.value == "ON");
+              break;
+            case Field::Mute:
+              id(mute).publish_state(msg.value == "ON");
+              break;
+            case Field::Volume:
+              if (marantz::decode_half_steps(msg.value, f)) id(volume).publish_state(f);
+              break;
+            case Field::Input: {
+              id(input_reported).publish_state(msg.value);
+              const char *n = marantz::name_for(marantz::INPUTS, msg.value);
+              if (n != nullptr) id(input_select).publish_state(n);
+              break;
+            }
+            case Field::SoundMode: {
+              id(sound_mode_reported).publish_state(msg.value);
+              const char *n = marantz::name_for(marantz::SOUND_MODES, msg.value);
+              if (n != nullptr) id(sound_mode).publish_state(n);
+              break;
+            }
+            case Field::Drc:
+              if (id(drc).has_option(msg.value)) id(drc).publish_state(msg.value);
+              break;
+            case Field::DynamicVolume:
+              if (id(dyn_vol).has_option(msg.value)) id(dyn_vol).publish_state(msg.value);
+              break;
+            case Field::DynamicEq:
+              id(dyn_eq).publish_state(msg.value == "ON");
+              break;
+            case Field::MultEq:
+              if (id(multeq).has_option(msg.value)) id(multeq).publish_state(msg.value);
+              break;
+            case Field::ReferenceLevel:
+              if (id(ref_level).has_option(msg.value)) id(ref_level).publish_state(msg.value);
+              break;
+            case Field::CinemaEq:
+              id(cinema_eq).publish_state(msg.value == "ON");
+              break;
+            case Field::ToneControl:
+              id(tone_ctrl).publish_state(msg.value == "ON");
+              break;
+            case Field::Bass:
+              if (marantz::decode_db_around_50(msg.value, f)) id(bass).publish_state(f);
+              break;
+            case Field::Treble:
+              if (marantz::decode_db_around_50(msg.value, f)) id(treble).publish_state(f);
+              break;
+            case Field::Lfe:
+              if (marantz::decode_lfe(msg.value, f)) id(lfe).publish_state(f);
+              break;
+            case Field::AudioDelay:
+              if (marantz::decode_delay(msg.value, f)) id(audio_delay).publish_state(f);
+              break;
+            case Field::LevelCenter:
+              if (marantz::decode_db_around_50(msg.value, f)) id(level_center).publish_state(f);
+              break;
+            case Field::LevelSub:
+              if (marantz::decode_db_around_50(msg.value, f)) id(level_sub).publish_state(f);
+              break;
+            default:
+              break;
+          }
+
+# ---------------------------------------------------------------------------
+# Output: every command goes through this queue (≥100 ms spacing)
+# (named avr_send, not send: "send" clashes with the C socket function send())
+# ---------------------------------------------------------------------------
+
+script:
+  - id: avr_send
+    mode: queued
+    max_runs: 30
+    parameters:
+      cmd: string
+    then:
+      - uart.write:
+          id: avr
+          data: !lambda |-
+            std::string c = cmd + "\r";
+            return std::vector<uint8_t>(c.begin(), c.end());
+      - delay: 120ms
+
+  - id: query_basic
+    mode: single
+    then:
+      - script.execute: { id: avr_send, cmd: "PW?" }
+      - script.execute: { id: avr_send, cmd: "MV?" }
+      - script.execute: { id: avr_send, cmd: "MU?" }
+      - script.execute: { id: avr_send, cmd: "SI?" }
+      - script.execute: { id: avr_send, cmd: "MS?" }
+
+  - id: query_settings
+    mode: single
+    then:
+      - script.execute: { id: avr_send, cmd: "PSDRC ?" }
+      - script.execute: { id: avr_send, cmd: "PSDYNVOL ?" }
+      - script.execute: { id: avr_send, cmd: "PSDYNEQ ?" }
+      - script.execute: { id: avr_send, cmd: "PSMULTEQ: ?" }
+      - script.execute: { id: avr_send, cmd: "PSREFLEV ?" }
+      - script.execute: { id: avr_send, cmd: "PSCINEMA EQ. ?" }
+      - script.execute: { id: avr_send, cmd: "PSTONE CTRL ?" }
+      - script.execute: { id: avr_send, cmd: "PSBAS ?" }
+      - script.execute: { id: avr_send, cmd: "PSTRE ?" }
+      - script.execute: { id: avr_send, cmd: "PSLFE ?" }
+      - script.execute: { id: avr_send, cmd: "PSDELAY ?" }
+      - script.execute: { id: avr_send, cmd: "CV?" }
+
+  - id: query_all
+    mode: single
+    then:
+      - script.execute: query_basic
+      - delay: 1s
+      - if:
+          condition:
+            switch.is_on: power
+          then:
+            - script.execute: query_settings
+
+interval:
+  - interval: 60s
+    then:
+      - script.execute: query_basic
+  - interval: 10min
+    then:
+      - if:
+          condition:
+            switch.is_on: power
+          then:
+            - script.execute: query_settings
+
+# ---------------------------------------------------------------------------
+# Main controls
+# ---------------------------------------------------------------------------
+
+switch:
+  - platform: template
+    id: power
+    name: "Power"
+    icon: mdi:power
+    restore_mode: DISABLED          # never touch the receiver on ESP reboot
+    turn_on_action:
+      - script.execute: { id: avr_send, cmd: "PWON" }
+      - delay: 2s
+      - script.execute: query_all
+    turn_off_action:
+      - script.execute: { id: avr_send, cmd: "PWSTANDBY" }
+
+  - platform: template
+    id: mute
+    name: "Mute"
+    icon: mdi:volume-off
+    restore_mode: DISABLED
+    turn_on_action:
+      - script.execute: { id: avr_send, cmd: "MUON" }
+    turn_off_action:
+      - script.execute: { id: avr_send, cmd: "MUOFF" }
+
+  - platform: template
+    id: dyn_eq
+    name: "Dynamic EQ"
+    icon: mdi:equalizer
+    restore_mode: DISABLED
+    entity_category: config
+    turn_on_action:
+      - script.execute: { id: avr_send, cmd: "PSDYNEQ ON" }
+    turn_off_action:
+      - script.execute: { id: avr_send, cmd: "PSDYNEQ OFF" }
+
+  - platform: template
+    id: cinema_eq
+    name: "Cinema EQ"
+    icon: mdi:movie-open
+    restore_mode: DISABLED
+    entity_category: config
+    turn_on_action:
+      - script.execute: { id: avr_send, cmd: "PSCINEMA EQ.ON" }
+    turn_off_action:
+      - script.execute: { id: avr_send, cmd: "PSCINEMA EQ.OFF" }
+
+  - platform: template
+    id: tone_ctrl
+    name: "Tone Control"
+    icon: mdi:tune-vertical
+    restore_mode: DISABLED
+    entity_category: config
+    turn_on_action:
+      - script.execute: { id: avr_send, cmd: "PSTONE CTRL ON" }
+    turn_off_action:
+      - script.execute: { id: avr_send, cmd: "PSTONE CTRL OFF" }
+
+number:
+  - platform: template
+    id: volume
+    name: "Volume"
+    icon: mdi:volume-high
+    min_value: 0
+    max_value: 70                   # safety cap (receiver allows up to 98)
+    step: 0.5
+    mode: slider
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "MV" + marantz::encode_half_steps(x);'
+
+  - platform: template
+    id: bass
+    name: "Bass"
+    icon: mdi:speaker
+    unit_of_measurement: dB
+    min_value: -6
+    max_value: 6
+    step: 1
+    entity_category: config
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "PSBAS " + marantz::encode_db_around_50(x);'
+
+  - platform: template
+    id: treble
+    name: "Treble"
+    icon: mdi:speaker
+    unit_of_measurement: dB
+    min_value: -6
+    max_value: 6
+    step: 1
+    entity_category: config
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "PSTRE " + marantz::encode_db_around_50(x);'
+
+  - platform: template
+    id: level_center
+    name: "Center Level"
+    icon: mdi:speaker
+    unit_of_measurement: dB
+    min_value: -12
+    max_value: 12
+    step: 0.5
+    entity_category: config
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "CVC " + marantz::encode_db_around_50(x);'
+
+  - platform: template
+    id: level_sub
+    name: "Subwoofer Level"
+    icon: mdi:speaker
+    unit_of_measurement: dB
+    min_value: -12
+    max_value: 12
+    step: 0.5
+    entity_category: config
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "CVSW " + marantz::encode_db_around_50(x);'
+
+  - platform: template
+    id: lfe
+    name: "LFE Level"
+    icon: mdi:sine-wave
+    unit_of_measurement: dB
+    min_value: -10
+    max_value: 0
+    step: 1
+    entity_category: config
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "PSLFE " + marantz::encode_lfe(x);'
+
+  - platform: template
+    id: audio_delay
+    name: "Audio Delay"
+    icon: mdi:timer-sync
+    unit_of_measurement: ms
+    min_value: 0
+    max_value: 200
+    step: 10
+    entity_category: config
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "PSDELAY " + marantz::encode_delay(x);'
+
+select:
+  - platform: template
+    id: input_select
+    name: "Input"
+    icon: mdi:import
+    options:
+      - "TV"
+      - "Blu-ray"
+      - "Game"
+      - "CD"
+      - "DVD"
+      - "Media Player"
+      - "SAT/CBL"
+      - "AUX1"
+      - "AUX2"
+      - "Network"
+      - "Bluetooth"
+      - "Tuner"
+      - "Phono"
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda |-
+            const char *code = marantz::code_for(marantz::INPUTS, x);
+            return std::string("SI") + (code != nullptr ? code : x.c_str());
+
+  - platform: template
+    id: sound_mode
+    name: "Sound Mode"
+    icon: mdi:surround-sound
+    options:
+      - "Auto"
+      - "Movie"
+      - "Music"
+      - "Game"
+      - "Direct"
+      - "Pure Direct"
+      - "Stereo"
+      - "Multi Ch Stereo"
+      - "Dolby Surround"
+      - "DTS Neural:X"
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda |-
+            const char *code = marantz::code_for(marantz::SOUND_MODES, x);
+            return std::string("MS") + (code != nullptr ? code : x.c_str());
+
+  - platform: template
+    id: drc
+    name: "Dynamic Compression"
+    icon: mdi:arrow-collapse-vertical
+    entity_category: config
+    options: ["AUTO", "LOW", "MID", "HI", "OFF"]
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "PSDRC " + x;'
+
+  - platform: template
+    id: dyn_vol
+    name: "Dynamic Volume"
+    icon: mdi:volume-equal
+    entity_category: config
+    options: ["OFF", "LIT", "MED", "HEV"]
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "PSDYNVOL " + x;'
+
+  - platform: template
+    id: multeq
+    name: "MultEQ"
+    icon: mdi:equalizer-outline
+    entity_category: config
+    options: ["AUDYSSEY", "BYP.LR", "FLAT", "OFF"]
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "PSMULTEQ:" + x;'
+
+  - platform: template
+    id: ref_level
+    name: "Reference Level Offset"
+    icon: mdi:tune
+    entity_category: config
+    options: ["0", "5", "10", "15"]
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return "PSREFLEV " + x;'
+
+button:
+  - platform: template
+    name: "Volume Up"
+    icon: mdi:volume-plus
+    on_press:
+      - script.execute: { id: avr_send, cmd: "MVUP" }
+  - platform: template
+    name: "Volume Down"
+    icon: mdi:volume-minus
+    on_press:
+      - script.execute: { id: avr_send, cmd: "MVDOWN" }
+  - platform: template
+    name: "Refresh"
+    icon: mdi:refresh
+    entity_category: diagnostic
+    on_press:
+      - script.execute: query_all
+
+# Raw command field — for anything not covered above
+text:
+  - platform: template
+    id: command
+    name: "Command"
+    mode: text
+    optimistic: true
+    max_length: 40
+    entity_category: diagnostic
+    set_action:
+      - script.execute:
+          id: avr_send
+          cmd: !lambda 'return x;'
+
+# ---------------------------------------------------------------------------
+# Status / diagnostics
+# ---------------------------------------------------------------------------
+
+text_sensor:
+  - platform: template
+    id: last_reply
+    name: "Last Reply"
+    icon: mdi:message-reply-text
+    entity_category: diagnostic
+  - platform: template
+    id: input_reported
+    name: "Input (reported)"
+    icon: mdi:import
+    entity_category: diagnostic
+  - platform: template
+    id: sound_mode_reported
+    name: "Sound Mode (reported)"
+    icon: mdi:surround-sound
+
+sensor:
+  - platform: sht3xd
+    address: 0x44
+    update_interval: 60s
+    temperature:
+      name: "Temperature"
+    humidity:
+      name: "Humidity"
+  - platform: wifi_signal
+    name: "RSSI"
+    update_interval: 60s
+    entity_category: diagnostic
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic
+
+# "Spotify playing" line from the Raspberry Pi (Pi GPIO17 / pin 11 -> ESP GPIO14)
+binary_sensor:
+  - platform: gpio
+    name: "Spotify Playing"
+    pin:
+      number: GPIO14
+      mode: INPUT_PULLDOWN
+    filters:
+      - delayed_on: 200ms
+      - delayed_off: 30s
+    on_press:
+      - script.execute: { id: avr_send, cmd: "PWON" }
+      - delay: 1500ms
+      - script.execute: { id: avr_send, cmd: "SIGAME" }   # Pi is on the Game HDMI input

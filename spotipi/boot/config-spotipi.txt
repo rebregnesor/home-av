@@ -1,0 +1,11 @@
+# Appended to /boot/firmware/config.txt by install.sh (block between markers).
+# Keep the Raspberry Pi OS defaults above it (incl. dtoverlay=vc4-kms-v3d).
+# Do NOT add hdmi_ignore_cec / hdmi_ignore_cec_init: with KMS the kernel owns
+# CEC and these do nothing. CEC is handled by cec-playback.service instead.
+# Do NOT set hdmi_force_hotplug.
+
+# Overclock (Pi 1 B+ "Medium"); verified stable, throttled=0x0
+arm_freq=900
+core_freq=250
+sdram_freq=450
+over_voltage=2
