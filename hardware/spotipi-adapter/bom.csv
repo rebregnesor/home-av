@@ -1,0 +1,16 @@
+Ref,Qty,Value,Package,Alternatives / notes,Status
+U2,1,MAX3232,SOIC-16 (3.9 mm),"Also OK: ICL3232, SP3232, ST3232, MAX3232E. NOT OK: MAX232 (5 V only) - check the marking",in stock
+C1-C5,5,100 nF,0805 X7R >=10 V,"Any 100 nF 0805 ceramic",in stock
+C6,1,100 uF 10 V,"Radial electrolytic, 5 mm dia, 2.0 mm pitch","47-220 uF >=10 V fine; 2.5 mm pitch legs can be bent; ~11 mm tall, can be laid flat",probably in stock
+R1,1,1 kOhm,"THT axial, 7.62 mm pitch","470 R - 4.7 k fine",in stock
+R2-R3,2,4.7 kOhm,"THT axial, 7.62 mm pitch","2.2 k - 10 k; only fit if the I2C sensor breakout has no pull-ups",in stock
+D1,1,1N5819,"DO-41 axial, 10.16 mm pitch","1N5817 / 1N5818 / SB120 / any >=1 A Schottky. Not 1N4001 (0.7 V drop too high)",check
+JP1,1,Pin header 1x2 + jumper cap,2.54 mm,,probably in stock
+J1,1,Female header 2x20,"2.54 mm, 8.5 mm tall","Mounted on the BOTTOM side, mates with the Pi GPIO header",buy
+U1,2,Female header 1x19,"2.54 mm, 8.5 mm tall","For the ESP32 DevKitC; cut from 1x20 / 1x40 strips",probably in stock
+J3,1,JST-XH 3-pin header (B3B-XH-A),"2.5 mm, vertical","+ 3-pin housing and crimps for the cable",in stock (Preciva kit)
+J4,1,JST-XH 4-pin header (B4B-XH-A),"2.5 mm, vertical","+ 4-pin housing and crimps; optional (I2C sensor)",in stock (Preciva kit)
+H1-H4,4,M2.5 standoff 11 mm + screws,,"Height: 8.5 mm socket on the Pi's 2.5 mm pin spacer; check with calipers before ordering",check
+-,1,ESP32 DevKitC 38-pin,,AZ-Delivery board you already have,in stock
+-,1,PCB,"2 layers, 65 x 56.5 mm, 1.6 mm",Gerbers in fab/spotipi-adapter-gerbers.zip,order
+Cable,1,DB-9 male (solder cup) + hood,,"J3.1 TX -> DB-9 pin 3, J3.2 RX -> pin 2, J3.3 GND -> pin 5",check

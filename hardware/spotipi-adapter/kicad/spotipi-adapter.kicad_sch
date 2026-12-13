@@ -1,0 +1,2982 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "8e6a5710-92e2-5219-b823-5593340b85e2")
+  (paper "A3")
+  (title_block
+    (title "spotipi adapter: Pi 1 B+ / ESP32 DevKitC / MAX3232")
+    (date "2026-12-13")
+    (rev "A")
+    (comment 1 "ESP GPIO17=TX, GPIO16=RX (UART2), GPIO14=Spotify-playing input, GPIO21/22=I2C")
+    (comment 2 "JP1 closed + D1: Pi powers ESP; ESP USB cannot back-feed the Pi"))
+  (lib_symbols
+    (symbol "Connector:Raspberry_Pi_2_3"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at -17.78 31.75 0)
+        (effects (font (size 1.27 1.27)) (justify left bottom)))
+      (property "Value" "Raspberry_Pi_2_3"
+        (at 10.16 -31.75 0)
+        (effects (font (size 1.27 1.27)) (justify left top)))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "https://www.raspberrypi.org/documentation/hardware/raspberrypi/schematics/rpi_SCH_3bplus_1p0_reduced.pdf"
+        (at 60.96 -44.45 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "raspberrypi gpio"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "expansion header for Raspberry Pi 2 & 3"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "PinHeader*2x20*P2.54mm*Vertical* PinSocket*2x20*P2.54mm*Vertical*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "Raspberry_Pi_2_3_0_1"
+        (rectangle
+          (start -17.78 30.48)
+          (end 17.78 -30.48)
+          (stroke (width 0.254) (type default))
+          (fill (type background))))
+      (symbol "Raspberry_Pi_2_3_1_1"
+        (pin power_in line
+          (at 5.08 33.02 270)
+          (length 2.54)
+          (name "3V3" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 20.32 0)
+          (length 2.54)
+          (name "GPIO15/RXD" (effects (font (size 1.27 1.27))))
+          (number "10" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 12.7 0)
+          (length 2.54)
+          (name "GPIO17" (effects (font (size 1.27 1.27))))
+          (number "11" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 10.16 0)
+          (length 2.54)
+          (name "GPIO18/PWM0" (effects (font (size 1.27 1.27))))
+          (number "12" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 -17.78 0)
+          (length 2.54)
+          (name "GPIO27" (effects (font (size 1.27 1.27))))
+          (number "13" (effects (font (size 1.27 1.27)))))
+        (pin passive line hide
+          (at 0 -33.02 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "14" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 -5.08 0)
+          (length 2.54)
+          (name "GPIO22" (effects (font (size 1.27 1.27))))
+          (number "15" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 -7.62 0)
+          (length 2.54)
+          (name "GPIO23" (effects (font (size 1.27 1.27))))
+          (number "16" (effects (font (size 1.27 1.27)))))
+        (pin passive line hide
+          (at 5.08 33.02 270)
+          (length 2.54)
+          (name "3V3" (effects (font (size 1.27 1.27))))
+          (number "17" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 -10.16 0)
+          (length 2.54)
+          (name "GPIO24" (effects (font (size 1.27 1.27))))
+          (number "18" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 -10.16 180)
+          (length 2.54)
+          (name "MOSI0/GPIO10" (effects (font (size 1.27 1.27))))
+          (number "19" (effects (font (size 1.27 1.27)))))
+        (pin power_in line
+          (at -5.08 33.02 270)
+          (length 2.54)
+          (name "5V" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))
+        (pin passive line hide
+          (at 0 -33.02 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "20" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 -7.62 180)
+          (length 2.54)
+          (name "MISO0/GPIO9" (effects (font (size 1.27 1.27))))
+          (number "21" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 -12.7 0)
+          (length 2.54)
+          (name "GPIO25" (effects (font (size 1.27 1.27))))
+          (number "22" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 -12.7 180)
+          (length 2.54)
+          (name "SCLK0/GPIO11" (effects (font (size 1.27 1.27))))
+          (number "23" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 -5.08 180)
+          (length 2.54)
+          (name "~{CE0}/GPIO8" (effects (font (size 1.27 1.27))))
+          (number "24" (effects (font (size 1.27 1.27)))))
+        (pin passive line hide
+          (at 0 -33.02 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "25" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 -2.54 180)
+          (length 2.54)
+          (name "~{CE1}/GPIO7" (effects (font (size 1.27 1.27))))
+          (number "26" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 22.86 180)
+          (length 2.54)
+          (name "ID_SD/GPIO0" (effects (font (size 1.27 1.27))))
+          (number "27" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 20.32 180)
+          (length 2.54)
+          (name "ID_SC/GPIO1" (effects (font (size 1.27 1.27))))
+          (number "28" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 5.08 180)
+          (length 2.54)
+          (name "GCLK1/GPIO5" (effects (font (size 1.27 1.27))))
+          (number "29" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 15.24 180)
+          (length 2.54)
+          (name "SDA/GPIO2" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27)))))
+        (pin passive line hide
+          (at 0 -33.02 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "30" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 2.54 180)
+          (length 2.54)
+          (name "GCLK2/GPIO6" (effects (font (size 1.27 1.27))))
+          (number "31" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 -17.78 180)
+          (length 2.54)
+          (name "PWM0/GPIO12" (effects (font (size 1.27 1.27))))
+          (number "32" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 -20.32 180)
+          (length 2.54)
+          (name "PWM1/GPIO13" (effects (font (size 1.27 1.27))))
+          (number "33" (effects (font (size 1.27 1.27)))))
+        (pin passive line hide
+          (at 0 -33.02 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "34" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 5.08 0)
+          (length 2.54)
+          (name "GPIO19/MISO1" (effects (font (size 1.27 1.27))))
+          (number "35" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 15.24 0)
+          (length 2.54)
+          (name "GPIO16" (effects (font (size 1.27 1.27))))
+          (number "36" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 -15.24 0)
+          (length 2.54)
+          (name "GPIO26" (effects (font (size 1.27 1.27))))
+          (number "37" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 2.54 0)
+          (length 2.54)
+          (name "GPIO20/MOSI1" (effects (font (size 1.27 1.27))))
+          (number "38" (effects (font (size 1.27 1.27)))))
+        (pin passive line hide
+          (at 0 -33.02 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "39" (effects (font (size 1.27 1.27)))))
+        (pin passive line hide
+          (at -5.08 33.02 270)
+          (length 2.54)
+          (name "5V" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 0 0)
+          (length 2.54)
+          (name "GPIO21/SCLK1" (effects (font (size 1.27 1.27))))
+          (number "40" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 12.7 180)
+          (length 2.54)
+          (name "SCL/GPIO3" (effects (font (size 1.27 1.27))))
+          (number "5" (effects (font (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 -33.02 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "6" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 20.32 7.62 180)
+          (length 2.54)
+          (name "GCLK0/GPIO4" (effects (font (size 1.27 1.27))))
+          (number "7" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -20.32 22.86 0)
+          (length 2.54)
+          (name "GPIO14/TXD" (effects (font (size 1.27 1.27))))
+          (number "8" (effects (font (size 1.27 1.27)))))
+        (pin passive line hide
+          (at 0 -33.02 90)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "9" (effects (font (size 1.27 1.27)))))))
+    (symbol "power:GND"
+      (power)
+      (pin_names (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -6.35 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Value" "GND"
+        (at 0 -3.81 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "GND_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27)
+            (xy 1.27 -1.27)
+            (xy 0 -2.54)
+            (xy -1.27 -1.27)
+            (xy 0 -1.27))
+          (stroke (width 0) (type default))
+          (fill (type none))))
+      (symbol "GND_1_1"
+        (pin power_in line hide
+          (at 0 0 270)
+          (length 0)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))))
+    (symbol "spotipi:ESP32_DevKitC_38"
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 26.67 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "ESP32_DevKitC_38"
+        (at 0 -26.67 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "ESP32_DevKitC_38_0_1"
+        (rectangle
+          (start -12.7 25.4)
+          (end 12.7 -25.4)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (text "ANTENNA END"
+          (at 0 22.86 0)
+          (effects (font (size 1 1)))))
+      (symbol "ESP32_DevKitC_38_1_1"
+        (pin power_in line
+          (at -15.24 21.59 0)
+          (length 2.54)
+          (name "3V3" (effects (font (size 1.27 1.27))))
+          (number "L1" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 19.05 0)
+          (length 2.54)
+          (name "EN" (effects (font (size 1.27 1.27))))
+          (number "L2" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 16.51 0)
+          (length 2.54)
+          (name "VP/IO36" (effects (font (size 1.27 1.27))))
+          (number "L3" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 13.97 0)
+          (length 2.54)
+          (name "VN/IO39" (effects (font (size 1.27 1.27))))
+          (number "L4" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 11.43 0)
+          (length 2.54)
+          (name "IO34" (effects (font (size 1.27 1.27))))
+          (number "L5" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 8.89 0)
+          (length 2.54)
+          (name "IO35" (effects (font (size 1.27 1.27))))
+          (number "L6" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 6.35 0)
+          (length 2.54)
+          (name "IO32" (effects (font (size 1.27 1.27))))
+          (number "L7" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 3.81 0)
+          (length 2.54)
+          (name "IO33" (effects (font (size 1.27 1.27))))
+          (number "L8" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 1.27 0)
+          (length 2.54)
+          (name "IO25" (effects (font (size 1.27 1.27))))
+          (number "L9" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 -1.27 0)
+          (length 2.54)
+          (name "IO26" (effects (font (size 1.27 1.27))))
+          (number "L10" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 -3.81 0)
+          (length 2.54)
+          (name "IO27" (effects (font (size 1.27 1.27))))
+          (number "L11" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 -6.35 0)
+          (length 2.54)
+          (name "IO14" (effects (font (size 1.27 1.27))))
+          (number "L12" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 -8.89 0)
+          (length 2.54)
+          (name "IO12" (effects (font (size 1.27 1.27))))
+          (number "L13" (effects (font (size 1.27 1.27)))))
+        (pin power_in line
+          (at -15.24 -11.43 0)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "L14" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 -13.97 0)
+          (length 2.54)
+          (name "IO13" (effects (font (size 1.27 1.27))))
+          (number "L15" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 -16.51 0)
+          (length 2.54)
+          (name "SD2/IO9" (effects (font (size 1.27 1.27))))
+          (number "L16" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 -19.05 0)
+          (length 2.54)
+          (name "SD3/IO10" (effects (font (size 1.27 1.27))))
+          (number "L17" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at -15.24 -21.59 0)
+          (length 2.54)
+          (name "CMD/IO11" (effects (font (size 1.27 1.27))))
+          (number "L18" (effects (font (size 1.27 1.27)))))
+        (pin power_in line
+          (at -15.24 -24.13 0)
+          (length 2.54)
+          (name "5V" (effects (font (size 1.27 1.27))))
+          (number "L19" (effects (font (size 1.27 1.27)))))
+        (pin power_in line
+          (at 15.24 21.59 180)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "R1" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 19.05 180)
+          (length 2.54)
+          (name "IO23" (effects (font (size 1.27 1.27))))
+          (number "R2" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 16.51 180)
+          (length 2.54)
+          (name "IO22" (effects (font (size 1.27 1.27))))
+          (number "R3" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 13.97 180)
+          (length 2.54)
+          (name "TX0/IO1" (effects (font (size 1.27 1.27))))
+          (number "R4" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 11.43 180)
+          (length 2.54)
+          (name "RX0/IO3" (effects (font (size 1.27 1.27))))
+          (number "R5" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 8.89 180)
+          (length 2.54)
+          (name "IO21" (effects (font (size 1.27 1.27))))
+          (number "R6" (effects (font (size 1.27 1.27)))))
+        (pin power_in line
+          (at 15.24 6.35 180)
+          (length 2.54)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "R7" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 3.81 180)
+          (length 2.54)
+          (name "IO19" (effects (font (size 1.27 1.27))))
+          (number "R8" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 1.27 180)
+          (length 2.54)
+          (name "IO18" (effects (font (size 1.27 1.27))))
+          (number "R9" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -1.27 180)
+          (length 2.54)
+          (name "IO5" (effects (font (size 1.27 1.27))))
+          (number "R10" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -3.81 180)
+          (length 2.54)
+          (name "IO17" (effects (font (size 1.27 1.27))))
+          (number "R11" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -6.35 180)
+          (length 2.54)
+          (name "IO16" (effects (font (size 1.27 1.27))))
+          (number "R12" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -8.89 180)
+          (length 2.54)
+          (name "IO4" (effects (font (size 1.27 1.27))))
+          (number "R13" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -11.43 180)
+          (length 2.54)
+          (name "IO0" (effects (font (size 1.27 1.27))))
+          (number "R14" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -13.97 180)
+          (length 2.54)
+          (name "IO2" (effects (font (size 1.27 1.27))))
+          (number "R15" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -16.51 180)
+          (length 2.54)
+          (name "IO15" (effects (font (size 1.27 1.27))))
+          (number "R16" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -19.05 180)
+          (length 2.54)
+          (name "SD1/IO8" (effects (font (size 1.27 1.27))))
+          (number "R17" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -21.59 180)
+          (length 2.54)
+          (name "SD0/IO7" (effects (font (size 1.27 1.27))))
+          (number "R18" (effects (font (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 15.24 -24.13 180)
+          (length 2.54)
+          (name "CLK/IO6" (effects (font (size 1.27 1.27))))
+          (number "R19" (effects (font (size 1.27 1.27)))))))
+    (symbol "power:+3V3"
+      (power)
+      (pin_names (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Value" "+3V3"
+        (at 0 3.556 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"+3V3\""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "+3V3_0_1"
+        (polyline
+          (pts (xy -0.762 1.27) (xy 0 2.54))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 0 0) (xy 0 2.54))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 0 2.54) (xy 0.762 1.27))
+          (stroke (width 0) (type default))
+          (fill (type none))))
+      (symbol "+3V3_1_1"
+        (pin power_in line hide
+          (at 0 0 90)
+          (length 0)
+          (name "+3V3" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))))
+    (symbol "Interface_UART:MAX3232"
+      (pin_names (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at -2.54 28.575 0)
+        (effects (font (size 1.27 1.27)) (justify right)))
+      (property "Value" "MAX3232"
+        (at -2.54 26.67 0)
+        (effects (font (size 1.27 1.27)) (justify right)))
+      (property "Footprint" ""
+        (at 1.27 -26.67 0)
+        (effects hide
+          (font (size 1.27 1.27))
+          (justify left)))
+      (property "Datasheet" "https://datasheets.maximintegrated.com/en/ds/MAX3222-MAX3241.pdf"
+        (at 0 2.54 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "rs232 uart transceiver line-driver"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "3.0V to 5.5V, Low-Power, up to 1Mbps, True RS-232 Transceivers Using Four 0.1μF External Capacitors"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "SOIC*P1.27mm* DIP*W7.62mm* TSSOP*4.4x5mm*P0.65mm*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "MAX3232_0_0"
+        (text "LOGIC"
+          (at -11.43 -22.86 0)
+          (effects (font (size 1.27 1.27))))
+        (text "RS232"
+          (at 11.43 -22.86 0)
+          (effects (font (size 1.27 1.27)))))
+      (symbol "MAX3232_0_1"
+        (rectangle
+          (start -15.24 -25.4)
+          (end 15.24 25.4)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (circle
+          (center -2.54 -17.78)
+          (radius 0.635)
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (circle
+          (center -2.54 -12.7)
+          (radius 0.635)
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -3.81 -7.62) (xy -8.255 -7.62))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -3.81 -2.54) (xy -8.255 -2.54))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -3.175 -17.78) (xy -8.255 -17.78))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -3.175 -12.7) (xy -8.255 -12.7))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 1.27 -7.62) (xy 6.35 -7.62))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 1.27 -2.54) (xy 6.35 -2.54))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 1.905 -17.78) (xy 6.35 -17.78))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 1.905 -12.7) (xy 6.35 -12.7))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts
+            (xy -3.81 -5.715)
+            (xy -3.81 -9.525)
+            (xy 0 -7.62)
+            (xy -3.81 -5.715))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts
+            (xy -3.81 -0.635)
+            (xy -3.81 -4.445)
+            (xy 0 -2.54)
+            (xy -3.81 -0.635))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts
+            (xy 1.905 -15.875)
+            (xy 1.905 -19.685)
+            (xy -1.905 -17.78)
+            (xy 1.905 -15.875))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts
+            (xy 1.905 -10.795)
+            (xy 1.905 -14.605)
+            (xy -1.905 -12.7)
+            (xy 1.905 -10.795))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (circle
+          (center 0.635 -7.62)
+          (radius 0.635)
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (circle
+          (center 0.635 -2.54)
+          (radius 0.635)
+          (stroke (width 0.254) (type default))
+          (fill (type none))))
+      (symbol "MAX3232_1_1"
+        (pin passive line
+          (at -20.32 22.86 0)
+          (length 5.08)
+          (name "C1+" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin input line
+          (at -20.32 -7.62 0)
+          (length 5.08)
+          (name "T2IN" (effects (font (size 1.27 1.27))))
+          (number "10" (effects (font (size 1.27 1.27)))))
+        (pin input line
+          (at -20.32 -2.54 0)
+          (length 5.08)
+          (name "T1IN" (effects (font (size 1.27 1.27))))
+          (number "11" (effects (font (size 1.27 1.27)))))
+        (pin output line
+          (at -20.32 -12.7 0)
+          (length 5.08)
+          (name "R1OUT" (effects (font (size 1.27 1.27))))
+          (number "12" (effects (font (size 1.27 1.27)))))
+        (pin input line
+          (at 20.32 -12.7 180)
+          (length 5.08)
+          (name "R1IN" (effects (font (size 1.27 1.27))))
+          (number "13" (effects (font (size 1.27 1.27)))))
+        (pin output line
+          (at 20.32 -2.54 180)
+          (length 5.08)
+          (name "T1OUT" (effects (font (size 1.27 1.27))))
+          (number "14" (effects (font (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 -30.48 90)
+          (length 5.08)
+          (name "GND" (effects (font (size 1.27 1.27))))
+          (number "15" (effects (font (size 1.27 1.27)))))
+        (pin power_in line
+          (at 0 30.48 270)
+          (length 5.08)
+          (name "VCC" (effects (font (size 1.27 1.27))))
+          (number "16" (effects (font (size 1.27 1.27)))))
+        (pin power_out line
+          (at 20.32 10.16 180)
+          (length 5.08)
+          (name "VS+" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at -20.32 15.24 0)
+          (length 5.08)
+          (name "C1-" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at 20.32 22.86 180)
+          (length 5.08)
+          (name "C2+" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at 20.32 15.24 180)
+          (length 5.08)
+          (name "C2-" (effects (font (size 1.27 1.27))))
+          (number "5" (effects (font (size 1.27 1.27)))))
+        (pin power_out line
+          (at 20.32 2.54 180)
+          (length 5.08)
+          (name "VS-" (effects (font (size 1.27 1.27))))
+          (number "6" (effects (font (size 1.27 1.27)))))
+        (pin output line
+          (at 20.32 -7.62 180)
+          (length 5.08)
+          (name "T2OUT" (effects (font (size 1.27 1.27))))
+          (number "7" (effects (font (size 1.27 1.27)))))
+        (pin input line
+          (at 20.32 -17.78 180)
+          (length 5.08)
+          (name "R2IN" (effects (font (size 1.27 1.27))))
+          (number "8" (effects (font (size 1.27 1.27)))))
+        (pin output line
+          (at -20.32 -17.78 0)
+          (length 5.08)
+          (name "R2OUT" (effects (font (size 1.27 1.27))))
+          (number "9" (effects (font (size 1.27 1.27)))))))
+    (symbol "Device:C"
+      (pin_numbers hide)
+      (pin_names (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects (font (size 1.27 1.27)) (justify left)))
+      (property "Value" "C"
+        (at 0.635 -2.54 0)
+        (effects (font (size 1.27 1.27)) (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "C_*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "C_0_1"
+        (polyline
+          (pts (xy -2.032 -0.762) (xy 2.032 -0.762))
+          (stroke (width 0.508) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -2.032 0.762) (xy 2.032 0.762))
+          (stroke (width 0.508) (type default))
+          (fill (type none))))
+      (symbol "C_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))))
+    (symbol "Device:C_Polarized"
+      (pin_numbers hide)
+      (pin_names (offset 0.254))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (effects (font (size 1.27 1.27)) (justify left)))
+      (property "Value" "C_Polarized"
+        (at 0.635 -2.54 0)
+        (effects (font (size 1.27 1.27)) (justify left)))
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Polarized capacitor"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "CP_*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "C_Polarized_0_1"
+        (rectangle
+          (start -2.286 0.508)
+          (end 2.286 1.016)
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -1.778 2.286) (xy -0.762 2.286))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy -1.27 2.794) (xy -1.27 1.778))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (rectangle
+          (start 2.286 -0.508)
+          (end -2.286 -1.016)
+          (stroke (width 0) (type default))
+          (fill (type outline))))
+      (symbol "C_Polarized_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))))
+    (symbol "Jumper:Jumper_2_Open"
+      (pin_names (offset 0) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "JP"
+        (at 0 2.794 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "Jumper_2_Open"
+        (at 0 -2.286 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "Jumper SPST"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Jumper, 2-pole, open"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "Jumper_2_Open_0_0"
+        (circle
+          (center -2.032 0)
+          (radius 0.508)
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (circle
+          (center 2.032 0)
+          (radius 0.508)
+          (stroke (width 0) (type default))
+          (fill (type none))))
+      (symbol "Jumper_2_Open_0_1"
+        (arc
+          (start 1.524 1.27)
+          (mid 0 1.778)
+          (end -1.524 1.27)
+          (stroke (width 0) (type default))
+          (fill (type none))))
+      (symbol "Jumper_2_Open_1_1"
+        (pin passive line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 0 180)
+          (length 2.54)
+          (name "B" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))))
+    (symbol "Diode:1N5819"
+      (pin_numbers hide)
+      (pin_names (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 0 2.54 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "1N5819"
+        (at 0 -2.54 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+        (at 0 -4.445 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "http://www.vishay.com/docs/88525/1n5817.pdf"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "diode Schottky"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "40V 1A Schottky Barrier Rectifier Diode, DO-41"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "D*DO?41*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "1N5819_0_1"
+        (polyline
+          (pts (xy 1.27 0) (xy -1.27 0))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (polyline
+          (pts
+            (xy 1.27 1.27)
+            (xy 1.27 -1.27)
+            (xy -1.27 0)
+            (xy 1.27 1.27))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts
+            (xy -1.905 0.635)
+            (xy -1.905 1.27)
+            (xy -1.27 1.27)
+            (xy -1.27 -1.27)
+            (xy -0.635 -1.27)
+            (xy -0.635 -0.635))
+          (stroke (width 0.254) (type default))
+          (fill (type none))))
+      (symbol "1N5819_1_1"
+        (pin passive line
+          (at -3.81 0 0)
+          (length 2.54)
+          (name "K" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at 3.81 0 180)
+          (length 2.54)
+          (name "A" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))))
+    (symbol "Device:R"
+      (pin_numbers hide)
+      (pin_names (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Resistor"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))))
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))))
+    (symbol "Connector_Generic:Conn_01x03"
+      (pin_names (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 5.08 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "Conn_01x03"
+        (at 0 -5.08 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "Conn_01x03_1_1"
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 2.667)
+          (end 0 2.413)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 3.81)
+          (end 1.27 -3.81)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_2" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_3" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27)))))))
+    (symbol "Connector_Generic:Conn_01x04"
+      (pin_names (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 0 5.08 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "Conn_01x04"
+        (at 0 -7.62 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "connector"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "Connector*:*_1x??_*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "Conn_01x04_1_1"
+        (rectangle
+          (start -1.27 -4.953)
+          (end 0 -5.207)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 -2.413)
+          (end 0 -2.667)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 0.127)
+          (end 0 -0.127)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 2.667)
+          (end 0 2.413)
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (rectangle
+          (start -1.27 3.81)
+          (end 1.27 -6.35)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (pin passive line
+          (at -5.08 2.54 0)
+          (length 3.81)
+          (name "Pin_1" (effects (font (size 1.27 1.27))))
+          (number "1" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.81)
+          (name "Pin_2" (effects (font (size 1.27 1.27))))
+          (number "2" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -2.54 0)
+          (length 3.81)
+          (name "Pin_3" (effects (font (size 1.27 1.27))))
+          (number "3" (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 -5.08 0)
+          (length 3.81)
+          (name "Pin_4" (effects (font (size 1.27 1.27))))
+          (number "4" (effects (font (size 1.27 1.27)))))))
+    (symbol "Mechanical:MountingHole"
+      (pin_names (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "H"
+        (at 0 5.08 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "MountingHole"
+        (at 0 3.175 0)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_keywords" "mounting hole"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_description" "Mounting Hole without connection"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "MountingHole*"
+        (at 0 0 0)
+        (effects (font (size 1.27 1.27)) hide))
+      (symbol "MountingHole_0_1"
+        (circle
+          (center 0 0)
+          (radius 1.27)
+          (stroke (width 1.27) (type default))
+          (fill (type none))))))
+  (symbol
+    (lib_id "Connector:Raspberry_Pi_2_3")
+    (at 76.2 127 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "69f3ba89-6d8b-566e-a634-17446379ba2e")
+    (property "Reference" "J1"
+      (at 58.42 95.25 0)
+      (effects (font (size 1.27 1.27)) (justify left bottom)))
+    (property "Value" "Pi GPIO (2x20 socket, bottom)"
+      (at 86.36 158.75 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical"
+      (at 76.2 127 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://www.raspberrypi.org/documentation/hardware/raspberrypi/schematics/rpi_SCH_3bplus_1p0_reduced.pdf"
+      (at 137.16 171.45 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "raspberrypi gpio"
+      (at 76.2 127 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "expansion header for Raspberry Pi 2 & 3"
+      (at 76.2 127 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "PinHeader*2x20*P2.54mm*Vertical* PinSocket*2x20*P2.54mm*Vertical*"
+      (at 76.2 127 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "b440c9c3-a88b-5c6e-9938-35a27f8f4bcb"))
+    (pin "2" (uuid "8e04a167-f584-54f9-a5a6-a16d33f19a46"))
+    (pin "3" (uuid "a59db0e2-4535-5197-bcad-8f640b88b87c"))
+    (pin "4" (uuid "3bcc6740-f9be-5076-879b-e914c4800206"))
+    (pin "5" (uuid "45805592-5747-51bf-aa40-b9d4db5b37c4"))
+    (pin "6" (uuid "62848233-2d99-52e2-9bba-6527ce1e6892"))
+    (pin "7" (uuid "467a6f66-5c90-5384-9b9e-96ea29218338"))
+    (pin "8" (uuid "04dfb693-561e-5f9e-b986-815bb8d9a748"))
+    (pin "9" (uuid "38be38c3-a517-5ec6-b3af-090103aa699f"))
+    (pin "10" (uuid "2c98a66f-b64b-5040-85fd-66bf55c1c5ba"))
+    (pin "11" (uuid "cb4bf0b2-a947-59db-9938-63ac874eac07"))
+    (pin "12" (uuid "1efe6a7a-2c57-53e4-aa54-9319fb33998a"))
+    (pin "13" (uuid "999c3c9e-1f3b-55db-ac84-7bddfec40f3a"))
+    (pin "14" (uuid "1b254031-485b-59c4-805a-f1c3b9c2a7c5"))
+    (pin "15" (uuid "c457f01a-3c95-525c-83ee-9f0169ff8738"))
+    (pin "16" (uuid "9e9fd19e-bd42-516a-a897-b3d4cc50c356"))
+    (pin "17" (uuid "e981fe2c-e9aa-5ed0-b21d-1d51f7d09110"))
+    (pin "18" (uuid "83f6a6e9-35e0-5b4b-88e5-85956891c2cf"))
+    (pin "19" (uuid "8848db25-a465-5f6f-a5ec-30c61137ac5d"))
+    (pin "20" (uuid "d577bb1c-5749-5905-a7b4-0774ce704bd4"))
+    (pin "21" (uuid "e799fa05-647c-5c59-82f4-76780c899688"))
+    (pin "22" (uuid "b40b7636-3cc6-522b-a0b1-9ae03efb5c44"))
+    (pin "23" (uuid "280ff73a-2bb2-5ca8-b95b-c1da150f591e"))
+    (pin "24" (uuid "e6b67215-f2c8-5ef1-b1ce-2e4b2143298a"))
+    (pin "25" (uuid "35d5a5be-5200-5211-8454-1dbc7eb31355"))
+    (pin "26" (uuid "d473564e-1d2a-5721-b7bd-0afaba5bcf2b"))
+    (pin "27" (uuid "b98f2912-e13f-57df-b9be-00a26ab612a5"))
+    (pin "28" (uuid "eba44d0b-167b-5ba2-bc7d-03dd57e7fd49"))
+    (pin "29" (uuid "5993521f-5531-5b29-a031-d0f84301cbf5"))
+    (pin "30" (uuid "65160901-1e17-5dfb-b084-8db02c1b627e"))
+    (pin "31" (uuid "18278d92-8e55-5746-975b-659c9b363202"))
+    (pin "32" (uuid "21333d54-8025-5128-8837-8ff78248bc5f"))
+    (pin "33" (uuid "e3d2f01c-58b9-5ffb-8754-ed0802e9d6f7"))
+    (pin "34" (uuid "25caba37-1b7f-51f3-8cf9-126fe58b4bd7"))
+    (pin "35" (uuid "12db158e-d4f3-5c5c-b701-706bfe0fbf42"))
+    (pin "36" (uuid "599bca40-59da-5a3f-8f14-6da2e7071baa"))
+    (pin "37" (uuid "a333b5ee-2979-50d3-9fe9-ee04217e00c5"))
+    (pin "38" (uuid "b25da310-5201-588f-869a-44144493aaab"))
+    (pin "39" (uuid "4b6af4de-01fa-5187-a151-ee2d2eadefeb"))
+    (pin "40" (uuid "2944a23f-50f1-5c3f-b102-3a2b8b54ed91"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "J1")
+    (unit 1)))))
+  (no_connect (at 81.28 93.98) (uuid "135c0045-cfde-5847-ad03-27ae700df8f8"))
+  (no_connect (at 55.88 106.68) (uuid "5b19cef0-93ef-5f72-b314-5409c9e4c11f"))
+  (wire
+    (pts (xy 55.88 114.3) (xy 53.34 114.3))
+    (stroke (width 0) (type default))
+    (uuid "807cc9b2-f8b7-5f84-ab6a-5107eccf7a3f"))
+  (label "SPOTIFY_PI"
+    (at 53.34 114.3 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "6b18eaf8-02e1-53e7-aa63-190fff55a6df"))
+  (no_connect (at 55.88 116.84) (uuid "065e8923-1a84-5bf4-9c0f-e65bacc34fa1"))
+  (no_connect (at 55.88 144.78) (uuid "fc0d7633-9486-5ded-9d67-e8a701eab857"))
+  (wire
+    (pts (xy 76.2 160.02) (xy 76.2 162.56))
+    (stroke (width 0) (type default))
+    (uuid "425bbe19-30c9-5cf6-bd68-6a79209546f0"))
+  (symbol
+    (lib_id "power:GND")
+    (at 76.2 162.56 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f26dd61b-7daf-5f1e-bbb8-f2e8392ad2d3")
+    (property "Reference" "#PWR008"
+      (at 76.2 168.91 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 76.2 166.37 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 76.2 162.56 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 76.2 162.56 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 76.2 162.56 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 76.2 162.56 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "f9b45bae-c38b-5810-a00b-ce831f1f8b5d"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR008")
+    (unit 1)))))
+  (no_connect (at 55.88 132.08) (uuid "f3d5d42c-12cb-5ffc-8d4a-74f6ba32293f"))
+  (no_connect (at 55.88 134.62) (uuid "b4766602-4ec4-58a3-8f72-7d68fe333118"))
+  (no_connect (at 55.88 137.16) (uuid "78515167-fce1-5ee0-b5e7-5cab996cfaf4"))
+  (no_connect (at 96.52 137.16) (uuid "ab5ed3aa-da06-5ba4-8a41-eaab7206bf70"))
+  (wire
+    (pts (xy 71.12 93.98) (xy 71.12 91.44))
+    (stroke (width 0) (type default))
+    (uuid "a8773928-aec6-5329-97b6-d8ad2b8119f5"))
+  (label "+5V_PI"
+    (at 71.12 91.44 90)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "5c123b62-a3a7-53f5-83cc-a31ddfcd87cf"))
+  (no_connect (at 96.52 134.62) (uuid "6e2eb924-ec30-52f8-95af-87ecf97382e7"))
+  (no_connect (at 55.88 139.7) (uuid "8ced2bb6-1931-5ba5-b035-8b36c57243c3"))
+  (no_connect (at 96.52 139.7) (uuid "6581547d-a918-534f-bf42-4e0bfaf602f4"))
+  (no_connect (at 96.52 132.08) (uuid "9dc84508-638d-5ee5-b754-d6dd282ab75f"))
+  (no_connect (at 96.52 129.54) (uuid "2e8f6691-c54f-5cd7-acc0-a5c28a0dced9"))
+  (no_connect (at 96.52 104.14) (uuid "86a9fd45-47f3-55ad-8fbb-50052d25a947"))
+  (no_connect (at 96.52 106.68) (uuid "c5eb9d77-f7ff-5a9a-b7e2-a9ad9390015b"))
+  (no_connect (at 96.52 121.92) (uuid "9ac668bc-6af2-5fca-99f4-9a8c2a923231"))
+  (no_connect (at 96.52 111.76) (uuid "05dc8c34-64de-52b7-942d-7ff895ce2669"))
+  (no_connect (at 96.52 124.46) (uuid "2e5cef1e-696d-584b-810c-7e5f10119fe0"))
+  (no_connect (at 96.52 144.78) (uuid "c676e417-141b-5fb7-8c83-1c40e5618d26"))
+  (no_connect (at 96.52 147.32) (uuid "127507ea-cccb-5390-a5c4-33fc4b0d87c7"))
+  (no_connect (at 55.88 121.92) (uuid "7feafddb-5cdc-5dab-9bbb-567f67980a39"))
+  (no_connect (at 55.88 111.76) (uuid "ba0a73a7-3fd4-534d-9f90-bc16aa892085"))
+  (no_connect (at 55.88 142.24) (uuid "4bad273f-9dbf-512e-8846-d7964cf41716"))
+  (no_connect (at 55.88 124.46) (uuid "e5571433-0d9a-5685-b4d7-e9d68918f997"))
+  (no_connect (at 55.88 127) (uuid "f18b98dc-3a48-5aca-b145-29c97fb22ca0"))
+  (no_connect (at 96.52 114.3) (uuid "108e9052-5811-5dea-9705-2c83f5bcc335"))
+  (no_connect (at 96.52 119.38) (uuid "461ebd3e-f058-5a79-a1d8-01bc33d0b1fa"))
+  (no_connect (at 55.88 104.14) (uuid "981b0b39-7874-5c7f-b85d-cc576fa4cd76"))
+  (symbol
+    (lib_id "spotipi:ESP32_DevKitC_38")
+    (at 190.5 127 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "04bf4e64-6d69-5af7-95a7-c6d7f210e8ca")
+    (property "Reference" "U1"
+      (at 190.5 100.33 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "ESP32 DevKitC 38p (2x 1x19 sockets)"
+      (at 190.5 153.67 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "spotipi:ESP32_DevKitC_38_Socket"
+      (at 190.5 127 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 190.5 127 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "L1" (uuid "f599a5a3-f30c-5bd8-a6d8-a10333fa53ad"))
+    (pin "L2" (uuid "0c31144d-1e75-5c9d-baa4-70886f0bb20f"))
+    (pin "L3" (uuid "48784755-1922-5806-af8f-4a83fea1dbb9"))
+    (pin "L4" (uuid "2e41d873-0d68-5a84-856f-7d0988d4c1b0"))
+    (pin "L5" (uuid "01ef0bd7-b230-5532-97ed-b0d1ba244f30"))
+    (pin "L6" (uuid "749d6757-27c4-53dc-b0b8-b9776373f1d8"))
+    (pin "L7" (uuid "4e157ea5-1487-5a33-813f-40d8e778a99c"))
+    (pin "L8" (uuid "2d2e65cf-fc51-5d65-8117-e9f762938d91"))
+    (pin "L9" (uuid "1dcf306e-b679-5f46-a95e-0babcda9e978"))
+    (pin "R1" (uuid "0a3be79a-3b0f-5422-a59c-dda11de58fe8"))
+    (pin "R2" (uuid "2ff29c5c-28b4-58c3-aafc-a8a582aa53a6"))
+    (pin "R3" (uuid "360cea8e-7bd4-52d4-bc9b-9580e3d6348c"))
+    (pin "R4" (uuid "7122e798-75b3-524e-875f-11a6161768ff"))
+    (pin "R5" (uuid "c93e8040-f63b-53d7-ac39-b374d0f4e727"))
+    (pin "R6" (uuid "f0384afa-8b84-5793-adcc-2582ea91bac2"))
+    (pin "R7" (uuid "fbe1e93d-ccc3-5fde-acba-c6f7896f9590"))
+    (pin "R8" (uuid "b69d6162-9410-57a8-a540-1c66292fd670"))
+    (pin "R9" (uuid "726d3c0b-5cb7-5278-a928-6b0154d0fe11"))
+    (pin "L10" (uuid "555e4f39-a995-5726-8101-6d9c43602676"))
+    (pin "L11" (uuid "6fab5f11-6e3a-508a-a448-c7650d2a47a0"))
+    (pin "L12" (uuid "806a714c-5b83-5707-bdf0-d1d4a6b04ea0"))
+    (pin "L13" (uuid "79a8b8c9-d141-5617-9023-d0a06c030926"))
+    (pin "L14" (uuid "9f4c06c9-94da-5490-b354-81b8489e92e6"))
+    (pin "L15" (uuid "756ca380-abcb-54f4-984f-4e3a90faa32e"))
+    (pin "L16" (uuid "8a643e6e-7024-5407-a5eb-a1820518bdbe"))
+    (pin "L17" (uuid "b88065f3-cd82-5c31-a42b-e9b25ea1bd60"))
+    (pin "L18" (uuid "1472c6bf-23b5-5a3d-a66c-9810e627fd7e"))
+    (pin "L19" (uuid "cedbf855-e87f-5d2b-9c78-31483f6ac907"))
+    (pin "R10" (uuid "f379eea6-bb25-5575-9054-8583b066770f"))
+    (pin "R11" (uuid "e2318562-5cfd-5ea8-8671-46f944301481"))
+    (pin "R12" (uuid "12b78bf7-a93e-5707-8227-1885f580a9df"))
+    (pin "R13" (uuid "1bc64795-1508-525d-918f-498bbeeef9d9"))
+    (pin "R14" (uuid "9da115e8-6768-52b2-bc50-fa3d0ef00fa3"))
+    (pin "R15" (uuid "4fdf5622-0e28-56f0-8e06-c613a72f5c80"))
+    (pin "R16" (uuid "52fb98fa-48dc-53b4-9041-d1988c1882c3"))
+    (pin "R17" (uuid "70d566f2-681b-5f26-acf5-556eda740aa1"))
+    (pin "R18" (uuid "b7aade38-9915-5d54-9ca6-bd49c3aec625"))
+    (pin "R19" (uuid "ad2d157f-700b-58eb-8d9c-86a26fbdfeac"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "U1")
+    (unit 1)))))
+  (wire
+    (pts (xy 175.26 105.41) (xy 172.72 105.41))
+    (stroke (width 0) (type default))
+    (uuid "68a1f766-174f-52ce-a04d-3755d75f581c"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 172.72 105.41 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f66774b0-2ab1-55ba-bd86-a9a70a5b590c")
+    (property "Reference" "#PWR036"
+      (at 176.53 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 169.16 105.41 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 172.72 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 172.72 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 172.72 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"+3V3\""
+      (at 172.72 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "d41a2097-668d-59bc-88ca-8715a5cccc04"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR036")
+    (unit 1)))))
+  (no_connect (at 175.26 107.95) (uuid "77da3343-3858-5f89-a001-c9bc2059a324"))
+  (no_connect (at 175.26 110.49) (uuid "e3139110-4719-591c-9c26-6ee797027605"))
+  (no_connect (at 175.26 113.03) (uuid "958e2ec9-e230-55b7-8418-5e57035c6a08"))
+  (no_connect (at 175.26 115.57) (uuid "7a0de1da-bc91-58e2-bb42-17091da9b18d"))
+  (no_connect (at 175.26 118.11) (uuid "2dc7337b-e2f9-5b9b-9cc8-195979c81cc8"))
+  (no_connect (at 175.26 120.65) (uuid "51820e8d-ce2b-5116-a732-7ba9d4d0bc45"))
+  (no_connect (at 175.26 123.19) (uuid "5b98c6ab-fe9a-5cfe-b3ac-b88578b5fc2c"))
+  (no_connect (at 175.26 125.73) (uuid "b1051aa3-f856-5c60-9524-a320c225f0e7"))
+  (no_connect (at 175.26 128.27) (uuid "d4d49c9b-184c-56e5-a345-e42d8771efd8"))
+  (no_connect (at 175.26 130.81) (uuid "17a091bd-092d-5ba8-b51c-0ba1662a150d"))
+  (wire
+    (pts (xy 175.26 133.35) (xy 172.72 133.35))
+    (stroke (width 0) (type default))
+    (uuid "568eeaeb-8d17-5019-a8c2-f1273065c545"))
+  (label "SPOTIFY_ESP"
+    (at 172.72 133.35 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "5cdc40f4-3613-5eb9-8619-0c2f4d1b1df4"))
+  (no_connect (at 175.26 135.89) (uuid "8493590d-9047-5277-8968-b725437af8a5"))
+  (wire
+    (pts (xy 175.26 138.43) (xy 167.64 138.43))
+    (stroke (width 0) (type default))
+    (uuid "2b576c3b-ef4a-5887-abb9-2550d388a9c1"))
+  (symbol
+    (lib_id "power:GND")
+    (at 167.64 138.43 270)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "fa8edf74-9d31-5870-bf08-0097ced28820")
+    (property "Reference" "#PWR051"
+      (at 161.29 138.43 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 163.83 138.43 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 167.64 138.43 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 167.64 138.43 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 167.64 138.43 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 167.64 138.43 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "ec1e75a9-a290-5802-ae90-c40469aab900"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR051")
+    (unit 1)))))
+  (no_connect (at 175.26 140.97) (uuid "dc690df4-2285-53eb-910c-742fcd1677e5"))
+  (no_connect (at 175.26 143.51) (uuid "03f3af4f-b89c-58bd-bd61-3ec85e9712b6"))
+  (no_connect (at 175.26 146.05) (uuid "a5295c1b-8a40-5438-ac60-33cb01231ea1"))
+  (no_connect (at 175.26 148.59) (uuid "9d7e5fc5-bef9-5113-b3eb-ff3d78cf535a"))
+  (wire
+    (pts (xy 175.26 151.13) (xy 172.72 151.13))
+    (stroke (width 0) (type default))
+    (uuid "a6f7c79c-d520-5d90-8a36-40e9d1456c8a"))
+  (label "+5V_ESP"
+    (at 172.72 151.13 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "9365ea9a-f6b7-5a5b-9dcf-59f69c9998a9"))
+  (wire
+    (pts (xy 205.74 105.41) (xy 218.44 105.41))
+    (stroke (width 0) (type default))
+    (uuid "f136a854-e69b-593d-9415-a09904e0d116"))
+  (symbol
+    (lib_id "power:GND")
+    (at 218.44 105.41 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "330d4599-0429-5a5f-87a8-21a5ba731a68")
+    (property "Reference" "#PWR059"
+      (at 224.79 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 222.25 105.41 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 218.44 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 218.44 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 218.44 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 218.44 105.41 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "b34416c9-4257-532c-b1c0-9f19260c82ad"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR059")
+    (unit 1)))))
+  (no_connect (at 205.74 107.95) (uuid "c8f8f67e-52d4-5a22-a2d1-e4cb768acda9"))
+  (wire
+    (pts (xy 205.74 110.49) (xy 208.28 110.49))
+    (stroke (width 0) (type default))
+    (uuid "e300689a-4210-5160-b0e0-f927b62603a8"))
+  (label "I2C_SCL"
+    (at 208.28 110.49 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "b24d2ba0-f719-57c6-b916-aae180f823f0"))
+  (no_connect (at 205.74 113.03) (uuid "2fdbb804-049b-5a24-a989-b1fedd63f79f"))
+  (no_connect (at 205.74 115.57) (uuid "4bb561ab-7c45-5160-adaf-5edb1c6233f7"))
+  (wire
+    (pts (xy 205.74 118.11) (xy 208.28 118.11))
+    (stroke (width 0) (type default))
+    (uuid "273e52ae-dc3b-5073-94a3-45ac2b4bf6bd"))
+  (label "I2C_SDA"
+    (at 208.28 118.11 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "3daa015f-6d22-59f8-bff9-94b00ed1b83f"))
+  (wire
+    (pts (xy 205.74 120.65) (xy 223.52 120.65))
+    (stroke (width 0) (type default))
+    (uuid "b005f965-b44c-5cdd-a882-614ab2ae590c"))
+  (symbol
+    (lib_id "power:GND")
+    (at 223.52 120.65 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "114d4437-43be-5c65-9d53-5447a33733e0")
+    (property "Reference" "#PWR068"
+      (at 229.87 120.65 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 227.33 120.65 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 223.52 120.65 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 223.52 120.65 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 223.52 120.65 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 223.52 120.65 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "131d5d56-71d9-5f33-984c-9637eb958906"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR068")
+    (unit 1)))))
+  (no_connect (at 205.74 123.19) (uuid "4e3bddae-87f0-583a-83a6-0155fa75e945"))
+  (no_connect (at 205.74 125.73) (uuid "c85627dd-eeaf-5919-9c1f-a86c318ce052"))
+  (no_connect (at 205.74 128.27) (uuid "7823ca1f-aa3a-5d64-8ea2-0ffd986c81e4"))
+  (wire
+    (pts (xy 205.74 130.81) (xy 208.28 130.81))
+    (stroke (width 0) (type default))
+    (uuid "0a34ee91-8b1d-5c44-b9dd-4d313f9c8644"))
+  (label "UART_TX"
+    (at 208.28 130.81 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "da8cba98-5b15-51fe-929a-64842257e524"))
+  (wire
+    (pts (xy 205.74 133.35) (xy 208.28 133.35))
+    (stroke (width 0) (type default))
+    (uuid "77bdf3b6-84fc-5568-b890-0ffd20c6d91b"))
+  (label "UART_RX"
+    (at 208.28 133.35 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "d26ea9db-487e-53f9-810c-685f7070e4fc"))
+  (no_connect (at 205.74 135.89) (uuid "9b41b79c-04e6-5fa0-bec7-94383afd6e3b"))
+  (no_connect (at 205.74 138.43) (uuid "d66ac980-f4db-5e25-a523-df6bc82e0ebc"))
+  (no_connect (at 205.74 140.97) (uuid "25709898-70e0-5abe-af78-a2ccdb01cb3e"))
+  (no_connect (at 205.74 143.51) (uuid "94c7292f-987c-5bfe-a17b-bd1a2cb90514"))
+  (no_connect (at 205.74 146.05) (uuid "541b5ccc-5d64-5d0d-aaf1-6cbdce9be2d7"))
+  (no_connect (at 205.74 148.59) (uuid "da974a11-ceec-534e-9e29-f8b8f765681a"))
+  (no_connect (at 205.74 151.13) (uuid "a8c37473-b035-5ce2-a519-d623c61c090c"))
+  (symbol
+    (lib_id "Interface_UART:MAX3232")
+    (at 304.8 124.46 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e87c03eb-35d1-5838-aa8d-6a7cab6b2fcf")
+    (property "Reference" "U2"
+      (at 302.26 95.88 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
+    (property "Value" "MAX3232 (SOIC-16)"
+      (at 302.26 97.79 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
+    (property "Footprint" "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
+      (at 306.07 151.13 0)
+      (effects hide
+        (font (size 1.27 1.27))
+        (justify left)))
+    (property "Datasheet" "https://datasheets.maximintegrated.com/en/ds/MAX3222-MAX3241.pdf"
+      (at 304.8 121.92 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "rs232 uart transceiver line-driver"
+      (at 304.8 124.46 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "3.0V to 5.5V, Low-Power, up to 1Mbps, True RS-232 Transceivers Using Four 0.1μF External Capacitors"
+      (at 304.8 124.46 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "SOIC*P1.27mm* DIP*W7.62mm* TSSOP*4.4x5mm*P0.65mm*"
+      (at 304.8 124.46 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "b4291639-7dbc-5e50-84a7-5ded63fb1aa6"))
+    (pin "2" (uuid "4709e750-8e5e-543c-8b42-5ce250fb8995"))
+    (pin "3" (uuid "9ade1b6c-41ac-54aa-96f1-0b1f5bbd00d3"))
+    (pin "4" (uuid "2db8d2c5-e158-5119-a514-c4dad7a9349a"))
+    (pin "5" (uuid "a8a24bf7-53e4-538b-90f4-938b54ec45ba"))
+    (pin "6" (uuid "07bf2431-0ac6-537d-8881-7ffe2b0a9c97"))
+    (pin "7" (uuid "029083e8-7a22-5d9a-bf12-aa9510b6794d"))
+    (pin "8" (uuid "f08099b7-fcd7-58b8-869c-a67ee1664b68"))
+    (pin "9" (uuid "4d5e3ea1-ee94-5712-9258-c519b46beeb5"))
+    (pin "10" (uuid "bf4a17e7-54b2-5dfc-bec4-3d0f72d35a2b"))
+    (pin "11" (uuid "18ab07a5-e4fe-5afa-9376-13cc28ed662a"))
+    (pin "12" (uuid "2c69e454-16ff-5139-99fc-a24f70901895"))
+    (pin "13" (uuid "d373527e-a6f3-5e7e-8fba-56b3ba698733"))
+    (pin "14" (uuid "02d76a53-0364-534a-92d4-97c0413ae924"))
+    (pin "15" (uuid "32db0a29-1c4a-5660-811b-04a03704f601"))
+    (pin "16" (uuid "e6989cec-6093-5e3c-aeb7-b14e4eb0b66f"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "U2")
+    (unit 1)))))
+  (wire
+    (pts (xy 284.48 101.6) (xy 281.94 101.6))
+    (stroke (width 0) (type default))
+    (uuid "ca75364b-e96b-5b5d-9bdd-9e3d310a35a4"))
+  (label "C1P"
+    (at 281.94 101.6 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "7fd3a36c-8e79-54f7-8e9b-2702167119dc"))
+  (wire
+    (pts (xy 284.48 132.08) (xy 281.94 132.08))
+    (stroke (width 0) (type default))
+    (uuid "ea56f465-d19d-5998-a78d-cd4d5b821d68"))
+  (symbol
+    (lib_id "power:GND")
+    (at 281.94 132.08 270)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3d573fb9-55da-55ef-9a8e-6107844b1507")
+    (property "Reference" "#PWR086"
+      (at 275.59 132.08 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 278.13 132.08 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 281.94 132.08 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 281.94 132.08 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 281.94 132.08 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 281.94 132.08 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "1ffa9809-3051-5672-99d0-6130824dd16c"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR086")
+    (unit 1)))))
+  (wire
+    (pts (xy 284.48 127) (xy 281.94 127))
+    (stroke (width 0) (type default))
+    (uuid "637525ef-454e-57dd-8845-0f14ff05ef9e"))
+  (label "UART_TX"
+    (at 281.94 127 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "8c1e9378-7933-507f-b3a0-dc48c1277076"))
+  (wire
+    (pts (xy 284.48 137.16) (xy 281.94 137.16))
+    (stroke (width 0) (type default))
+    (uuid "d3131664-44d0-5aa0-8771-10a28726cab6"))
+  (label "UART_RX"
+    (at 281.94 137.16 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "8571dfaf-0aed-5f87-97e2-b258eeeddab4"))
+  (wire
+    (pts (xy 325.12 137.16) (xy 327.66 137.16))
+    (stroke (width 0) (type default))
+    (uuid "ce940f91-9e5e-5c71-af60-c8f24d429cdf"))
+  (label "RS232_RX"
+    (at 327.66 137.16 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "1a9fa552-25ae-5b2a-a0fa-c6c962eae408"))
+  (wire
+    (pts (xy 325.12 127) (xy 327.66 127))
+    (stroke (width 0) (type default))
+    (uuid "494261ec-4f25-5f49-b5bc-a56d549c9019"))
+  (label "RS232_TX"
+    (at 327.66 127 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "8200df88-f55d-5097-93d7-5e7232247c42"))
+  (wire
+    (pts (xy 304.8 154.94) (xy 304.8 157.48))
+    (stroke (width 0) (type default))
+    (uuid "317194e2-d5a9-5fca-833a-0c81f2fc4512"))
+  (symbol
+    (lib_id "power:GND")
+    (at 304.8 157.48 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7ed3a8c4-2c12-51c7-bf2d-20f98b7c4001")
+    (property "Reference" "#PWR096"
+      (at 304.8 163.83 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 304.8 161.29 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 304.8 157.48 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 304.8 157.48 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 304.8 157.48 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 304.8 157.48 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "a509a96b-7c4d-5d20-b36b-c2207377adae"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR096")
+    (unit 1)))))
+  (wire
+    (pts (xy 304.8 93.98) (xy 304.8 91.44))
+    (stroke (width 0) (type default))
+    (uuid "735d8196-7943-51dc-9e86-a2a668825444"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 304.8 91.44 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "f6aecd84-280f-5e32-92d5-ac053efd9829")
+    (property "Reference" "#PWR098"
+      (at 304.8 95.25 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 304.8 87.88 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 304.8 91.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 304.8 91.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 304.8 91.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"+3V3\""
+      (at 304.8 91.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "df3afcbf-f8d2-534b-9274-6c684953d993"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR098")
+    (unit 1)))))
+  (wire
+    (pts (xy 325.12 114.3) (xy 327.66 114.3))
+    (stroke (width 0) (type default))
+    (uuid "c6fdf66c-0001-5f26-8892-02d67c72bb6d"))
+  (label "VP"
+    (at 327.66 114.3 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "63e9a63c-e5db-5e7e-a4cb-78832ca2c0e1"))
+  (wire
+    (pts (xy 284.48 109.22) (xy 281.94 109.22))
+    (stroke (width 0) (type default))
+    (uuid "42786d30-d56e-5cff-a68c-1592ee2e0806"))
+  (label "C1N"
+    (at 281.94 109.22 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "180dc264-6702-56cd-b3a1-2089e981ed1e"))
+  (wire
+    (pts (xy 325.12 101.6) (xy 327.66 101.6))
+    (stroke (width 0) (type default))
+    (uuid "3b09a92f-3374-5b07-91cd-e0a32a21f2f3"))
+  (label "C2P"
+    (at 327.66 101.6 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "2b372ecf-ef4f-5263-ae77-ee77f9918655"))
+  (wire
+    (pts (xy 325.12 109.22) (xy 327.66 109.22))
+    (stroke (width 0) (type default))
+    (uuid "e9418714-5633-586f-84c9-2cd02d5be38b"))
+  (label "C2N"
+    (at 327.66 109.22 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "2b0a31d9-6587-5f9c-9b97-9aed07f9a6ab"))
+  (wire
+    (pts (xy 325.12 121.92) (xy 327.66 121.92))
+    (stroke (width 0) (type default))
+    (uuid "17457f84-04c6-5768-941f-6cc634f9ea3f"))
+  (label "VN"
+    (at 327.66 121.92 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "e11d5849-c13d-5b25-a227-36d47568fe05"))
+  (no_connect (at 325.12 132.08) (uuid "9c187217-91d5-520a-88b4-48cfced444a4"))
+  (no_connect (at 325.12 142.24) (uuid "884da3d2-ec69-58a7-9aa4-2d5602ea6e6f"))
+  (no_connect (at 284.48 142.24) (uuid "ff5755c7-c84b-5526-9b45-af5cac1685d3"))
+  (symbol
+    (lib_id "Device:C")
+    (at 353.06 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "08304d8d-2dc0-5109-8426-4d8ce6290aee")
+    (property "Reference" "C1"
+      (at 353.69 73.66 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n"
+      (at 353.69 78.74 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+      (at 354.02 80.01 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 353.06 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "cap capacitor"
+      (at 353.06 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Unpolarized capacitor"
+      (at 353.06 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "C_*"
+      (at 353.06 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "8d7a21c9-2dfb-52a6-a4e1-5f0b36cbce47"))
+    (pin "2" (uuid "d7b79a20-54f6-53f1-9201-e7d6fcd7421c"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "C1")
+    (unit 1)))))
+  (wire
+    (pts (xy 353.06 72.39) (xy 353.06 69.85))
+    (stroke (width 0) (type default))
+    (uuid "abcc3b8c-ba21-52f2-a546-cf0542ab03cf"))
+  (label "C1P"
+    (at 353.06 69.85 90)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "b3ddf5b7-ac5f-5bc6-9936-4162b4b51743"))
+  (wire
+    (pts (xy 353.06 80.01) (xy 353.06 82.55))
+    (stroke (width 0) (type default))
+    (uuid "25b144f9-f77e-5480-9920-994ded364a89"))
+  (label "C1N"
+    (at 353.06 82.55 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "2bd73dae-231a-5571-b7d5-48540a782abf"))
+  (symbol
+    (lib_id "Device:C")
+    (at 368.3 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "da3493e6-dfd2-55d0-b42f-d13036991b4d")
+    (property "Reference" "C2"
+      (at 368.94 73.66 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n"
+      (at 368.94 78.74 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+      (at 369.26 80.01 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 368.3 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "cap capacitor"
+      (at 368.3 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Unpolarized capacitor"
+      (at 368.3 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "C_*"
+      (at 368.3 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "1a55e30f-43f4-520b-a614-d25168c5a631"))
+    (pin "2" (uuid "b2bbcdd6-cd6f-5dc8-89fe-aec615a74b73"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "C2")
+    (unit 1)))))
+  (wire
+    (pts (xy 368.3 72.39) (xy 368.3 69.85))
+    (stroke (width 0) (type default))
+    (uuid "6b626972-ee1a-59aa-8de1-04360d327423"))
+  (label "C2P"
+    (at 368.3 69.85 90)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "543d84fd-c3cd-5d89-b68c-3fdb1465dcdc"))
+  (wire
+    (pts (xy 368.3 80.01) (xy 368.3 82.55))
+    (stroke (width 0) (type default))
+    (uuid "186059c4-1487-544a-a1ec-2bd71ec5fe7d"))
+  (label "C2N"
+    (at 368.3 82.55 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "f0bc6ee5-d1ff-5192-a237-487c4a6d97ac"))
+  (symbol
+    (lib_id "Device:C")
+    (at 383.54 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "28a1707f-ad1c-5743-af13-7873aac66632")
+    (property "Reference" "C3"
+      (at 384.18 73.66 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n"
+      (at 384.18 78.74 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+      (at 384.5 80.01 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 383.54 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "cap capacitor"
+      (at 383.54 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Unpolarized capacitor"
+      (at 383.54 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "C_*"
+      (at 383.54 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "c692386a-2907-57b1-9343-475efc7171d3"))
+    (pin "2" (uuid "7154a298-6cfb-5264-9f8e-9eb88f13eaa6"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "C3")
+    (unit 1)))))
+  (wire
+    (pts (xy 383.54 72.39) (xy 383.54 69.85))
+    (stroke (width 0) (type default))
+    (uuid "d4cc24d7-5d61-5b0a-b59b-ba5dc020f97d"))
+  (label "VP"
+    (at 383.54 69.85 90)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "4a59d80a-44d5-57da-98eb-9b45acf9c9e0"))
+  (wire
+    (pts (xy 383.54 80.01) (xy 383.54 82.55))
+    (stroke (width 0) (type default))
+    (uuid "d8a822aa-cdfd-521b-90e1-efd54d25ce4f"))
+  (symbol
+    (lib_id "power:GND")
+    (at 383.54 82.55 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "52f44a5d-1a6c-5e71-b685-2c1db4454740")
+    (property "Reference" "#PWR123"
+      (at 383.54 88.9 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 383.54 86.36 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 383.54 82.55 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 383.54 82.55 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 383.54 82.55 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 383.54 82.55 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "77b82b32-bd71-506f-bf45-eec6504253e7"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR123")
+    (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 398.78 76.2 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d9cbdfc0-af3a-586e-93ea-d23742822a84")
+    (property "Reference" "C4"
+      (at 399.41 73.66 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n"
+      (at 399.41 78.74 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+      (at 399.74 80.01 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 398.78 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "cap capacitor"
+      (at 398.78 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Unpolarized capacitor"
+      (at 398.78 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "C_*"
+      (at 398.78 76.2 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "12b8a5b5-06bb-527c-9fd4-a89547489617"))
+    (pin "2" (uuid "ae04bbcd-d5b3-52dd-aafa-b90f7227638d"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "C4")
+    (unit 1)))))
+  (wire
+    (pts (xy 398.78 72.39) (xy 398.78 69.85))
+    (stroke (width 0) (type default))
+    (uuid "65f6f8c5-e7c7-5a0c-beef-3629434086a7"))
+  (symbol
+    (lib_id "power:GND")
+    (at 398.78 69.85 180)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d1ced75a-2d66-5607-b246-67a884068101")
+    (property "Reference" "#PWR125"
+      (at 398.78 63.5 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 398.78 66.04 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 398.78 69.85 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 398.78 69.85 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 398.78 69.85 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 398.78 69.85 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "3b95a077-d904-5796-ba2d-6fe2cb58f564"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR125")
+    (unit 1)))))
+  (wire
+    (pts (xy 398.78 80.01) (xy 398.78 82.55))
+    (stroke (width 0) (type default))
+    (uuid "aa6d2388-ec3c-568e-a9f3-9a3114ddace6"))
+  (label "VN"
+    (at 398.78 82.55 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "4967c2e1-df0b-5b29-a80a-a385a7ff6c46"))
+  (symbol
+    (lib_id "Device:C")
+    (at 353.06 177.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e30257e8-6ca4-5ece-8f72-8a1b1d29b341")
+    (property "Reference" "C5"
+      (at 353.69 175.26 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100n"
+      (at 353.69 180.34 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+      (at 354.02 181.61 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 353.06 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "cap capacitor"
+      (at 353.06 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Unpolarized capacitor"
+      (at 353.06 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "C_*"
+      (at 353.06 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "1a90604c-969e-5c4e-9a54-f0b93eb8d05c"))
+    (pin "2" (uuid "8626caa0-1f4c-521d-a51f-0c937aea6ec3"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "C5")
+    (unit 1)))))
+  (wire
+    (pts (xy 353.06 173.99) (xy 353.06 171.45))
+    (stroke (width 0) (type default))
+    (uuid "9ab71433-b806-5071-be83-b04bfca33d3b"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 353.06 171.45 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "68a3c925-bb9f-57f2-9e12-287b39691d0a")
+    (property "Reference" "#PWR129"
+      (at 353.06 175.26 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 353.06 167.89 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 353.06 171.45 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 353.06 171.45 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 353.06 171.45 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"+3V3\""
+      (at 353.06 171.45 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "03da76ce-6c29-5a6f-b138-48a96f3c4f50"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR129")
+    (unit 1)))))
+  (wire
+    (pts (xy 353.06 181.61) (xy 353.06 184.15))
+    (stroke (width 0) (type default))
+    (uuid "7d5f76b6-50e6-56e3-baa9-4c2101872055"))
+  (symbol
+    (lib_id "power:GND")
+    (at 353.06 184.15 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "29bca80c-4f89-5138-a036-5615910b5d39")
+    (property "Reference" "#PWR131"
+      (at 353.06 190.5 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 353.06 187.96 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 353.06 184.15 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 353.06 184.15 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 353.06 184.15 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 353.06 184.15 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "471929f4-4052-5c9e-bdb5-2cc3fa0769b6"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR131")
+    (unit 1)))))
+  (symbol
+    (lib_id "Device:C_Polarized")
+    (at 368.3 177.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "aea3e891-d36a-502a-b526-90d66e9152f0")
+    (property "Reference" "C6"
+      (at 368.94 175.26 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Value" "100u 10V"
+      (at 368.94 180.34 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
+      (at 369.26 181.61 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 368.3 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "cap capacitor"
+      (at 368.3 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Polarized capacitor"
+      (at 368.3 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "CP_*"
+      (at 368.3 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "c98c02d7-c518-5273-b670-3d54061bfd13"))
+    (pin "2" (uuid "a3f00234-356e-5584-b986-071c9a3d907a"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "C6")
+    (unit 1)))))
+  (wire
+    (pts (xy 368.3 173.99) (xy 368.3 171.45))
+    (stroke (width 0) (type default))
+    (uuid "a427c226-eba6-5134-a9cc-86db78881b2b"))
+  (label "+5V_ESP"
+    (at 368.3 171.45 90)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "34f8e547-39c7-5699-b4f5-bfa63d8c36d0"))
+  (wire
+    (pts (xy 368.3 181.61) (xy 368.3 184.15))
+    (stroke (width 0) (type default))
+    (uuid "724ed35c-18f8-54bc-bda9-a0c5e14191fc"))
+  (symbol
+    (lib_id "power:GND")
+    (at 368.3 184.15 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "9c11ed66-8cb1-5f53-87c7-af2f50af1a5f")
+    (property "Reference" "#PWR135"
+      (at 368.3 190.5 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 368.3 187.96 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 368.3 184.15 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 368.3 184.15 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 368.3 184.15 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 368.3 184.15 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "353ec26e-4607-5785-8e58-7b04cef86d48"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR135")
+    (unit 1)))))
+  (symbol
+    (lib_id "Jumper:Jumper_2_Open")
+    (at 127 205.74 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "ba682aec-5fa5-5d1f-b21c-246c24e6b9ad")
+    (property "Reference" "JP1"
+      (at 127 202.95 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "5V Pi->ESP"
+      (at 127 208.03 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+      (at 127 205.74 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 127 205.74 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "Jumper SPST"
+      (at 127 205.74 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Jumper, 2-pole, open"
+      (at 127 205.74 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "Jumper* TestPoint*2Pads* TestPoint*Bridge*"
+      (at 127 205.74 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "a53f6620-d6d1-52a4-b728-4cad0c41744a"))
+    (pin "2" (uuid "01c13dd5-415d-51bb-bc15-ee5993b475f9"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "JP1")
+    (unit 1)))))
+  (wire
+    (pts (xy 121.92 205.74) (xy 119.38 205.74))
+    (stroke (width 0) (type default))
+    (uuid "65edb44d-5eab-5da1-909e-9fd3e3d86224"))
+  (label "+5V_PI"
+    (at 119.38 205.74 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "1de7fe4d-3097-5310-9d47-40f156017c49"))
+  (wire
+    (pts (xy 132.08 205.74) (xy 134.62 205.74))
+    (stroke (width 0) (type default))
+    (uuid "b0b5032a-b1b7-5295-b9ee-a3b5747ca60f"))
+  (label "5V_JMP"
+    (at 134.62 205.74 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "2ac7321e-3905-5ea5-bd65-1a4e5c634e24"))
+  (symbol
+    (lib_id "Diode:1N5819")
+    (at 170.18 205.74 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "bbcaa017-981a-5153-8a69-f06533497000")
+    (property "Reference" "D1"
+      (at 170.18 203.2 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "1N5819"
+      (at 170.18 208.28 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
+      (at 170.18 210.19 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "http://www.vishay.com/docs/88525/1n5817.pdf"
+      (at 170.18 205.74 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "diode Schottky"
+      (at 170.18 205.74 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "40V 1A Schottky Barrier Rectifier Diode, DO-41"
+      (at 170.18 205.74 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "D*DO?41*"
+      (at 170.18 205.74 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "36ab2a30-673d-5ad4-b6bd-90383035ff64"))
+    (pin "2" (uuid "22089e5c-07ac-5b02-91f7-6b18a92343f7"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "D1")
+    (unit 1)))))
+  (wire
+    (pts (xy 166.37 205.74) (xy 163.83 205.74))
+    (stroke (width 0) (type default))
+    (uuid "30503156-f0f9-5304-a06b-7c8019956326"))
+  (label "+5V_ESP"
+    (at 163.83 205.74 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "06c371ce-3cb3-59d9-a852-b755262c6957"))
+  (wire
+    (pts (xy 173.99 205.74) (xy 176.53 205.74))
+    (stroke (width 0) (type default))
+    (uuid "fe5ae074-7c16-5ff6-892d-d615475ea869"))
+  (label "5V_JMP"
+    (at 176.53 205.74 0)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "21ca05d2-969c-5f45-99e5-dde64c664751"))
+  (symbol
+    (lib_id "Device:R")
+    (at 127 236.22 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "2960a2d8-c107-5757-abdc-97841f6ba774")
+    (property "Reference" "R1"
+      (at 129.03 236.22 90)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "1k"
+      (at 127 236.22 90)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+      (at 125.22 236.22 90)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 127 236.22 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "R res resistor"
+      (at 127 236.22 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Resistor"
+      (at 127 236.22 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "R_*"
+      (at 127 236.22 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "cc9d1244-fa81-5c19-a15e-025871a802f9"))
+    (pin "2" (uuid "3dbcea02-d91a-57e8-b515-bf9150cfbb2e"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "R1")
+    (unit 1)))))
+  (wire
+    (pts (xy 127 232.41) (xy 127 229.87))
+    (stroke (width 0) (type default))
+    (uuid "38e5268c-d124-522d-9f4f-0abc1bc58dbb"))
+  (label "SPOTIFY_PI"
+    (at 127 229.87 90)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid "d606562e-94a0-5238-ac60-edd34e14cc17"))
+  (wire
+    (pts (xy 127 240.03) (xy 127 242.57))
+    (stroke (width 0) (type default))
+    (uuid "1d6be19f-2081-55c7-be1b-816bb07bba69"))
+  (label "SPOTIFY_ESP"
+    (at 127 242.57 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "0b11bfa4-8d0f-5f10-a792-4625508708ce"))
+  (symbol
+    (lib_id "Device:R")
+    (at 353.06 218.44 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e9c3ea6d-0369-57c9-a18d-cc860978a1dd")
+    (property "Reference" "R2"
+      (at 355.09 218.44 90)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "4k7"
+      (at 353.06 218.44 90)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+      (at 351.28 218.44 90)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 353.06 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "R res resistor"
+      (at 353.06 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Resistor"
+      (at 353.06 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "R_*"
+      (at 353.06 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "d3705f03-b0ec-5c28-bde6-18e5d36c3915"))
+    (pin "2" (uuid "4c3f099b-5aec-5de1-9f16-48452d963737"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "R2")
+    (unit 1)))))
+  (wire
+    (pts (xy 353.06 214.63) (xy 353.06 212.09))
+    (stroke (width 0) (type default))
+    (uuid "0b6228f7-b025-56dd-94f5-17c58734e651"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 353.06 212.09 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8ee5437b-ce9c-5184-a9d2-6796b54129c0")
+    (property "Reference" "#PWR149"
+      (at 353.06 215.9 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 353.06 208.53 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 353.06 212.09 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 353.06 212.09 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 353.06 212.09 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"+3V3\""
+      (at 353.06 212.09 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "290679c9-de8c-5208-917d-9c2ea0c12bfb"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR149")
+    (unit 1)))))
+  (wire
+    (pts (xy 353.06 222.25) (xy 353.06 224.79))
+    (stroke (width 0) (type default))
+    (uuid "96d55b33-fe5d-5733-9a70-19650074e1ae"))
+  (label "I2C_SDA"
+    (at 353.06 224.79 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "3f2ba109-cc61-5471-89b7-c94663a97a78"))
+  (symbol
+    (lib_id "Device:R")
+    (at 368.3 218.44 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7f939a91-ffec-50ba-8e4b-6ba6aa53b315")
+    (property "Reference" "R3"
+      (at 370.33 218.44 90)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "4k7"
+      (at 368.3 218.44 90)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal"
+      (at 366.52 218.44 90)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 368.3 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "R res resistor"
+      (at 368.3 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Resistor"
+      (at 368.3 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "R_*"
+      (at 368.3 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "60736d5b-3df7-5516-a03f-03a50b9109e8"))
+    (pin "2" (uuid "5b789b72-5134-59e5-bbbc-90cfa5fc5af3"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "R3")
+    (unit 1)))))
+  (wire
+    (pts (xy 368.3 214.63) (xy 368.3 212.09))
+    (stroke (width 0) (type default))
+    (uuid "0009d882-720e-55d9-8f16-adb94ce086b6"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 368.3 212.09 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "75c562f4-c4fc-5595-a899-aa31f7726d32")
+    (property "Reference" "#PWR153"
+      (at 368.3 215.9 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 368.3 208.53 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 368.3 212.09 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 368.3 212.09 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 368.3 212.09 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"+3V3\""
+      (at 368.3 212.09 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "13ce6748-a4f4-5da7-bf03-a2b47bac9a78"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR153")
+    (unit 1)))))
+  (wire
+    (pts (xy 368.3 222.25) (xy 368.3 224.79))
+    (stroke (width 0) (type default))
+    (uuid "723ce918-2205-52ac-ac29-55282b485d0f"))
+  (label "I2C_SCL"
+    (at 368.3 224.79 270)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "48dd09c9-1c58-5d7b-9842-6a8b09df64b8"))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x03")
+    (at 304.8 177.8 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "57f0d1fb-ba4b-59dd-a7f5-eb55f625dfc6")
+    (property "Reference" "J3"
+      (at 304.8 172.72 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "RS-232 to Marantz (JST-XH)"
+      (at 304.8 182.88 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
+      (at 304.8 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 304.8 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "connector"
+      (at 304.8 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+      (at 304.8 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "Connector*:*_1x??_*"
+      (at 304.8 177.8 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "ae7b4724-a07c-5ae1-8f79-6c79d3a16757"))
+    (pin "2" (uuid "727d1580-715d-5109-965a-bb3fa50c6e76"))
+    (pin "3" (uuid "feff430f-d83c-554e-bf93-46e8917074f3"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "J3")
+    (unit 1)))))
+  (wire
+    (pts (xy 299.72 175.26) (xy 297.18 175.26))
+    (stroke (width 0) (type default))
+    (uuid "ef495ce0-1ff9-56f6-904f-ebd820cc4054"))
+  (label "RS232_TX"
+    (at 297.18 175.26 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "f0c0f022-deef-59af-ad86-1de8b838c20c"))
+  (wire
+    (pts (xy 299.72 177.8) (xy 297.18 177.8))
+    (stroke (width 0) (type default))
+    (uuid "7c42388b-b0cf-552c-8ccc-3dc1c4469d45"))
+  (label "RS232_RX"
+    (at 297.18 177.8 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "76b9a33b-4561-5b21-859b-6011f0544e1c"))
+  (wire
+    (pts (xy 299.72 180.34) (xy 297.18 180.34))
+    (stroke (width 0) (type default))
+    (uuid "74e4642a-9aa1-55ea-bf3e-f749205b2a4b"))
+  (symbol
+    (lib_id "power:GND")
+    (at 297.18 180.34 270)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "832e7d0f-2a1b-5800-a708-d5e729d3f27b")
+    (property "Reference" "#PWR161"
+      (at 290.83 180.34 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 293.37 180.34 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 297.18 180.34 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 297.18 180.34 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 297.18 180.34 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 297.18 180.34 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "04747dc9-bf07-5b9a-a612-81dafa11c252"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR161")
+    (unit 1)))))
+  (symbol
+    (lib_id "Connector_Generic:Conn_01x04")
+    (at 304.8 218.44 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "bf7e47aa-f72c-5345-929d-26e049260829")
+    (property "Reference" "J4"
+      (at 304.8 213.36 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "I2C sensor (JST-XH)"
+      (at 304.8 226.06 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
+      (at 304.8 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 304.8 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "connector"
+      (at 304.8 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+      (at 304.8 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "Connector*:*_1x??_*"
+      (at 304.8 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "c554c909-b74a-514c-b3e9-028833d66f5e"))
+    (pin "2" (uuid "241bdd29-bfb5-5eb7-b1d8-f0007c9e08b0"))
+    (pin "3" (uuid "0ad4500e-dadf-5531-bf16-a2a0364cae6f"))
+    (pin "4" (uuid "3f50a3a4-11b8-57f4-8d8a-0bd9b13af30e"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "J4")
+    (unit 1)))))
+  (wire
+    (pts (xy 299.72 215.9) (xy 297.18 215.9))
+    (stroke (width 0) (type default))
+    (uuid "9b023444-edea-5707-b7f4-654d382d48bb"))
+  (symbol
+    (lib_id "power:GND")
+    (at 297.18 215.9 270)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "d1b95260-6559-56d9-8d60-2576f53cbbef")
+    (property "Reference" "#PWR163"
+      (at 290.83 215.9 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 293.37 215.9 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 297.18 215.9 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 297.18 215.9 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 297.18 215.9 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+      (at 297.18 215.9 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "16c0f212-21a4-5e78-8bb4-1c6d2de332e7"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR163")
+    (unit 1)))))
+  (wire
+    (pts (xy 299.72 218.44) (xy 292.1 218.44))
+    (stroke (width 0) (type default))
+    (uuid "1f5ce6a9-324e-54bc-810b-8d41699c9fa9"))
+  (symbol
+    (lib_id "power:+3V3")
+    (at 292.1 218.44 90)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "7235e576-769e-5554-affc-e413d35eb122")
+    (property "Reference" "#PWR165"
+      (at 295.91 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Value" "+3V3"
+      (at 288.54 218.44 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 292.1 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 292.1 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "global power"
+      (at 292.1 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Power symbol creates a global label with name \"+3V3\""
+      (at 292.1 218.44 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (pin "1" (uuid "d7064001-11d9-5a88-91f0-eafeef47a2bb"))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "#PWR165")
+    (unit 1)))))
+  (wire
+    (pts (xy 299.72 220.98) (xy 297.18 220.98))
+    (stroke (width 0) (type default))
+    (uuid "78f76034-b925-5eaf-a3e8-fe39910701b7"))
+  (label "I2C_SDA"
+    (at 297.18 220.98 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "cfd14942-6f98-504c-be58-860b004ce470"))
+  (wire
+    (pts (xy 299.72 223.52) (xy 297.18 223.52))
+    (stroke (width 0) (type default))
+    (uuid "cb64bb68-97ad-52c8-9824-8c1436cb04ba"))
+  (label "I2C_SCL"
+    (at 297.18 223.52 180)
+    (fields_autoplaced)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid "a4bf1481-8071-5e27-9bd8-cb88090705b0"))
+  (symbol
+    (lib_id "Mechanical:MountingHole")
+    (at 50.8 254 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0f0c4545-5f6e-51ce-af8b-ea6733277a10")
+    (property "Reference" "H1"
+      (at 50.8 248.92 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "M2.5"
+      (at 50.8 250.82 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+      (at 50.8 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 50.8 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "mounting hole"
+      (at 50.8 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Mounting Hole without connection"
+      (at 50.8 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "MountingHole*"
+      (at 50.8 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "H1")
+    (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole")
+    (at 63.5 254 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8827851c-94b3-5d38-affe-fd5aa6f703dc")
+    (property "Reference" "H2"
+      (at 63.5 248.92 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "M2.5"
+      (at 63.5 250.82 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+      (at 63.5 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 63.5 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "mounting hole"
+      (at 63.5 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Mounting Hole without connection"
+      (at 63.5 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "MountingHole*"
+      (at 63.5 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "H2")
+    (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole")
+    (at 76.2 254 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "69a3498a-1181-5853-98ef-1f25519640c7")
+    (property "Reference" "H3"
+      (at 76.2 248.92 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "M2.5"
+      (at 76.2 250.82 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+      (at 76.2 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 76.2 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "mounting hole"
+      (at 76.2 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Mounting Hole without connection"
+      (at 76.2 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "MountingHole*"
+      (at 76.2 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "H3")
+    (unit 1)))))
+  (symbol
+    (lib_id "Mechanical:MountingHole")
+    (at 88.9 254 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "265a086b-5a6d-51b5-8936-354137a51a82")
+    (property "Reference" "H4"
+      (at 88.9 248.92 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "M2.5"
+      (at 88.9 250.82 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+      (at 88.9 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 88.9 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_keywords" "mounting hole"
+      (at 88.9 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_description" "Mounting Hole without connection"
+      (at 88.9 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (property "ki_fp_filters" "MountingHole*"
+      (at 88.9 254 0)
+      (effects (font (size 1.27 1.27)) hide))
+    (instances (project "spotipi-adapter"
+  (path "/8e6a5710-92e2-5219-b823-5593340b85e2"
+    (reference "H4")
+    (unit 1)))))
+  (text "RS-232 cable J3 -> Marantz DB-9: J3.1 TX -> pin 3 (RxD), J3.2 RX <- pin 2 (TxD), J3.3 GND -> pin 5"
+    (at 25.4 30.48 0)
+    (effects (font (size 1.5 1.5)) (justify left bottom))
+    (uuid "070dfc7d-56c3-5b33-9024-f13fa5e9f324"))
+  (text "Pi 3V3 (pins 1/17) intentionally NOT connected: ESP has its own regulator"
+    (at 25.4 34.29 0)
+    (effects (font (size 1.5 1.5)) (justify left bottom))
+    (uuid "cd91287a-665f-5850-998b-9d21bf915524"))
+  (text "R2/R3 I2C pull-ups: fit only if the sensor breakout has none"
+    (at 25.4 38.1 0)
+    (effects (font (size 1.5 1.5)) (justify left bottom))
+    (uuid "f1196923-5738-556b-ab9d-d41d292b0ba9"))
+  (text "VERIFY ESP32 pinout against your board's silkscreen before soldering"
+    (at 25.4 41.91 0)
+    (effects (font (size 1.5 1.5)) (justify left bottom))
+    (uuid "69cbd85a-3bef-574e-aa73-30cdbaca60ea"))
+  (sheet_instances (path "/" (page "1"))))

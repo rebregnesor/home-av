@@ -1,0 +1,2 @@
+(version 1)
+(rule "single spoke ok" (condition "A.Type == 'Pad'") (constraint min_resolved_spokes 1))

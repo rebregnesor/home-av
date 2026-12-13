@@ -52,8 +52,8 @@ i2c:
 
 uart:
   id: avr
-  tx_pin: GPIO17        # ← CHECK: transceiver T1IN (match your live config)
-  rx_pin: GPIO16        # ← CHECK: transceiver R1OUT (match your live config)
+  tx_pin: GPIO17        # fixed by the spotipi adapter board (MAX3232 T1IN)
+  rx_pin: GPIO16        # fixed by the spotipi adapter board (MAX3232 R1OUT)
   baud_rate: 9600
   debug:
     direction: BOTH

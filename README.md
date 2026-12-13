@@ -24,6 +24,7 @@ Spotify app ──WiFi──> spotipi (Pi 1 B+, go-librespot) ──HDMI──> 
 | `spotipi/boot/config-spotipi.txt` | Lines appended to `/boot/firmware/config.txt` |
 | `esphome/` | ESP32 RS-232 bridge config + protocol codec |
 | `homeassistant/` | Marantz dashboard, overview dashboard, scripts |
+| `hardware/spotipi-adapter/` | Adapter PCB: Pi GPIO + ESP32 DevKitC + MAX3232 (KiCad, Gerbers, BOM) |
 
 ## Hardware
 
