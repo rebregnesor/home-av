@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Drive a GPIO high while go-librespot is playing.
+"""Drive a GPIO high while the Pi is playing audio.
 
-Signals the ESP32 Marantz bridge ("Spotify playing" input) so it can
-switch the receiver on and to the right input.
+Signals the ESP32 Marantz bridge ("playing" input) so it can switch the
+receiver on and to the right input.
 
 Architecture:
     PlaybackSource  --(PlaybackState)-->  PlaybackMonitor  -->  PlayingIndicator
-    (go-librespot HTTP API)                (polling loop)        (GPIO line)
+                                           (polling loop)        (GPIO line)
+    Sources:
+      AlsaPcmSource          any player (go-librespot, squeezelite, ...): ALSA stream state
+      GoLibrespotStatusSource go-librespot only: its HTTP API
 """
 
 from __future__ import annotations
 
 import enum
+import glob
 import json
 import logging
 import signal
@@ -76,6 +80,48 @@ class GoLibrespotStatusSource:
         return PlaybackState.PLAYING
 
 
+class AlsaPcmSource:
+    """Reads the state of the card's playback substreams from /proc/asound.
+
+    Player-agnostic: whatever opens the HDMI output (go-librespot, squeezelite,
+    aplay...) shows up here. One file per substream, e.g.
+    /proc/asound/vc4hdmi/pcm0p/sub0/status containing "closed" or "state: RUNNING".
+    """
+
+    # Stream states that mean audio is (about to be) coming out.
+    _ACTIVE = {"RUNNING", "DRAINING", "XRUN"}
+    # Open but idle (set up, paused, suspended).
+    _IDLE = {"OPEN", "SETUP", "PREPARED", "PAUSED", "SUSPENDED", "DISCONNECTED"}
+
+    def __init__(self, card: str = "vc4hdmi", proc_root: str = "/proc/asound") -> None:
+        self._pattern = f"{proc_root.rstrip('/')}/{card}/pcm*p/sub*/status"
+
+    def current_state(self) -> PlaybackState:
+        paths = glob.glob(self._pattern)
+        if not paths:
+            log.debug("no playback substreams match %s", self._pattern)
+            return PlaybackState.UNKNOWN
+        states = [self._read_state(p) for p in paths]
+        if any(s in self._ACTIVE for s in states):
+            return PlaybackState.PLAYING
+        if any(s in self._IDLE for s in states):
+            return PlaybackState.PAUSED
+        return PlaybackState.STOPPED
+
+    @staticmethod
+    def _read_state(path: str) -> str:
+        try:
+            with open(path) as f:
+                first = f.readline().strip()
+        except OSError as exc:
+            log.debug("cannot read %s: %s", path, exc)
+            return "UNKNOWN"
+        if first == "closed":
+            return "CLOSED"
+        # "state: RUNNING"
+        return first.split(":", 1)[1].strip() if first.startswith("state:") else "UNKNOWN"
+
+
 class GpioIndicator:
     """Drives one GPIO line: high = playing."""
 
@@ -131,6 +177,9 @@ def main() -> None:
     import argparse
 
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", choices=("alsa", "go-librespot"), default="alsa",
+                        help="alsa: any player on the card (default); go-librespot: its API only")
+    parser.add_argument("--card", default="vc4hdmi", help="ALSA card id for --source alsa")
     parser.add_argument("--api", default="http://localhost:3678", help="go-librespot API base URL")
     parser.add_argument("--pin", type=int, default=17, help="BCM GPIO number of the output")
     parser.add_argument("--interval", type=float, default=1.0, help="poll interval in seconds")
@@ -142,8 +191,11 @@ def main() -> None:
         format="%(levelname)s %(message)s",
     )
 
+    source: PlaybackSource = (
+        AlsaPcmSource(args.card) if args.source == "alsa" else GoLibrespotStatusSource(args.api)
+    )
     monitor = PlaybackMonitor(
-        source=GoLibrespotStatusSource(args.api),
+        source=source,
         indicator=GpioIndicator(args.pin),
         poll_interval_s=args.interval,
     )
