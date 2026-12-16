@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Rebuild the spotipi from a fresh Raspberry Pi OS Lite (32-bit) install.
-# Run on the Pi from inside the cloned repo:  sudo ./install.sh
-# Safe to re-run.
+# Clone the repo to ~/home-av first, then:  sudo ~/home-av/spotipi/install.sh
+# Safe to re-run. Everyday updates afterwards: ~/home-av/spotipi/update.sh
 set -euo pipefail
 
 USER_NAME="${SUDO_USER:-philipp}"
@@ -11,7 +11,6 @@ GO_LIBRESPOT_REF="${GO_LIBRESPOT_REF:-}"   # empty = latest release tag
 BOOT_CFG=/boot/firmware/config.txt
 
 [[ $EUID -eq 0 ]] || { echo "run with sudo"; exit 1; }
-[[ "$USER_NAME" == philipp ]] || echo "NOTE: unit files assume user 'philipp' - edit them for '$USER_NAME'."
 
 as_user() { sudo -u "$USER_NAME" -H "$@"; }
 
@@ -20,7 +19,7 @@ apt-get update
 apt-get install -y git build-essential pkg-config curl \
     libasound2-dev libogg-dev libvorbis-dev libflac-dev libmpg123-dev \
     v4l-utils python3-gpiozero python3-lgpio \
-    firmware-realtek iw
+    firmware-realtek iw squeezelite
 
 echo "== Go toolchain (official armv6l build; Debian's is too old)"
 if [[ ! -x /usr/local/go/bin/go ]]; then
@@ -40,23 +39,13 @@ as_user mkdir -p "$HOME_DIR/go-librespot"
 as_user env PATH="$PATH" GOFLAGS=-buildvcs=false \
     bash -c "cd '$SRC' && go build -o '$HOME_DIR/go-librespot/go-librespot' ./cmd/daemon"
 
-echo "== config files"
-as_user mkdir -p "$HOME_DIR/.config/go-librespot"
-install -o "$USER_NAME" -m 644 "$HERE/go-librespot/config.yml" "$HOME_DIR/.config/go-librespot/config.yml"
-install -o "$USER_NAME" -m 755 "$HERE/spotify_gpio.py" "$HOME_DIR/spotify_gpio.py"
-
 if ! grep -q "# >>> spotipi" "$BOOT_CFG"; then
     { echo; echo "# >>> spotipi"; echo "[all]"; cat "$HERE/boot/config-spotipi.txt"; echo "# <<< spotipi"; } >> "$BOOT_CFG"
 fi
 
-echo "== systemd + udev"
-install -m 644 "$HERE"/systemd/*.service /etc/systemd/system/
-install -m 644 "$HERE/udev/99-cec.rules" /etc/udev/rules.d/
-install -m 755 "$HERE/tools/wifi-watchdog.sh" /usr/local/bin/wifi-watchdog.sh
-install -o "$USER_NAME" -m 755 "$HERE/tools/wifitest.sh" "$HOME_DIR/wifitest.sh"
-systemctl daemon-reload
-udevadm control --reload
-systemctl enable go-librespot.service spotify-gpio.service cec-playback.service
+echo "== files, services"
+"$HERE/deploy.sh"
+systemctl enable go-librespot
 
 echo "   wifi-watchdog is installed but not enabled (systemctl enable --now wifi-watchdog if needed)"
 echo "== done. Reboot, then pair from the Spotify app ('Wohnzimmer')."

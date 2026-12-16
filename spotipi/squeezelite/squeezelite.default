@@ -1,0 +1,7 @@
+# /etc/default/squeezelite - deployed from the home-av repo (spotipi/squeezelite/), edit it there.
+SL_NAME="spotipi"
+SL_SOUNDCARD="hdmi:CARD=vc4hdmi,DEV=0"
+# Music Assistant server. Set explicitly: broadcast discovery doesn't reach the HAOS VM.
+SB_SERVER_IP="192.168.178.26"
+# -C 5: release the HDMI device 5 s after playback stops (go-librespot can use it then)
+SB_EXTRA_ARGS="-C 5"

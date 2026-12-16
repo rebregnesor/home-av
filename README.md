@@ -16,8 +16,11 @@ Spotify app ──WiFi──> spotipi (Pi 1 B+, go-librespot) ──HDMI──> 
 
 | Path | What |
 |---|---|
-| `spotipi/install.sh` | Rebuilds the Pi from a fresh SD card |
-| `spotipi/spotify_gpio.py` | Polls go-librespot's API, drives GPIO17 high while playing |
+| `spotipi/install.sh` | Rebuilds the Pi from a fresh SD card (packages, go-librespot build, then `deploy.sh`) |
+| `spotipi/deploy.sh` | Puts every repo file in place, restarts what changed; safe to re-run |
+| `spotipi/update.sh` | Everyday update: `git pull` + `deploy.sh` |
+| `spotipi/squeezelite/` | squeezelite config (Music Assistant player) |
+| `spotipi/spotify_gpio.py` | Detects playback (any player, via ALSA); drives GPIO17 and wakes/switches the receiver via HDMI-CEC |
 | `spotipi/go-librespot/config.yml` | go-librespot config (no credentials) |
 | `spotipi/systemd/` | `go-librespot`, `spotify-gpio`, `cec-playback` services |
 | `spotipi/udev/99-cec.rules` | Makes `/dev/cec0` visible to systemd and starts `cec-playback` |
@@ -49,8 +52,8 @@ Spotify app ──WiFi──> spotipi (Pi 1 B+, go-librespot) ──HDMI──> 
 2. On the Pi:
    ```
    sudo apt install -y git
-   git clone <this repo> ~/home-av
-   cd ~/home-av/spotipi && sudo ./install.sh
+   git clone https://github.com/rebregnesor/home-av.git ~/home-av
+   sudo ~/home-av/spotipi/install.sh
    sudo reboot
    ```
    The go-librespot build takes roughly an hour on the Pi 1.
@@ -65,6 +68,16 @@ Spotify app ──WiFi──> spotipi (Pi 1 B+, go-librespot) ──HDMI──> 
 5. Power-cycle TV and Marantz once and confirm the TV still offers the receiver as audio output.
 
 A full SD image backup (`dd` / `rpi-clone`) is the fastest way back; this repo is how to rebuild without one.
+
+## Updating the spotipi
+
+Change files **only in the repo**, never the deployed copies. Then on the Pi:
+
+```
+~/home-av/spotipi/update.sh
+```
+
+It pulls, re-renders the systemd units (user/home/repo paths are filled in), symlinks the scripts, restarts only what changed and prints the service status. Services you've switched off (go-librespot, squeezelite, wifi-watchdog) stay off. Your `~/.config/go-librespot/config.yml` is never overwritten; differences are shown.
 
 ## Rebuilding the ESP32 bridge
 
