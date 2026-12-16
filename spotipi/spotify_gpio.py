@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Drive a GPIO high while the Pi is playing audio.
+"""Signal "the Pi is playing audio" to the AV receiver.
 
-Signals the ESP32 Marantz bridge ("playing" input) so it can switch the
-receiver on and to the right input.
+Two outputs, usable together or alone:
+  - a GPIO line for the ESP32 Marantz bridge (RS-232 input switching)
+  - HDMI-CEC: on playback start, send <System Audio Mode Request> to the audio
+    system (LA 5). It wakes the receiver and switches it to the Pi's HDMI input;
+    the TV stays off. The Pi's physical address is read fresh every time, so
+    moving it to another HDMI input needs no change.
 
 Architecture:
     PlaybackSource  --(PlaybackState)-->  PlaybackMonitor  -->  PlayingIndicator
-                                           (polling loop)        (GPIO line)
+                                           (polling loop)        (GPIO line, CEC, both)
     Sources:
       AlsaPcmSource          any player (go-librespot, squeezelite, ...): ALSA stream state
       GoLibrespotStatusSource go-librespot only: its HTTP API
@@ -18,7 +22,9 @@ import enum
 import glob
 import json
 import logging
+import re
 import signal
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -45,6 +51,12 @@ class PlayingIndicator(Protocol):
     def set_playing(self, playing: bool) -> None: ...
 
     def close(self) -> None: ...
+
+
+class CommandRunner(Protocol):
+    """Runs an external command and returns its stdout (raises on failure)."""
+
+    def run(self, args: list[str]) -> str: ...
 
 
 # ---- adapters -----------------------------------------------------------------
@@ -138,6 +150,76 @@ class GpioIndicator:
         self._out.close()
 
 
+class SubprocessRunner:
+    def __init__(self, timeout_s: float = 5.0) -> None:
+        self._timeout_s = timeout_s
+
+    def run(self, args: list[str]) -> str:
+        return subprocess.run(
+            args, check=True, capture_output=True, text=True, timeout=self._timeout_s
+        ).stdout
+
+
+class CecSystemAudioIndicator:
+    """On the transition to playing, asks the audio system (LA 5) to turn on and
+    switch to us. Edge-triggered: nothing is sent while playback continues or stops.
+
+    Requires the Pi to hold a CEC logical address (cec-playback.service).
+    """
+
+    _PHYS_ADDR = re.compile(r"Physical Address\s*:\s*([0-9a-f]\.[0-9a-f]\.[0-9a-f]\.[0-9a-f])")
+    _AUDIO_SYSTEM_LA = "5"
+
+    def __init__(self, runner: CommandRunner, device: str = "/dev/cec0") -> None:
+        self._runner = runner
+        self._device = device
+        self._was_playing = False
+
+    def set_playing(self, playing: bool) -> None:
+        if playing and not self._was_playing:
+            self._request_system_audio()
+        self._was_playing = playing
+
+    def close(self) -> None:
+        pass
+
+    def _physical_address(self) -> str | None:
+        out = self._runner.run(["cec-ctl", "-d", self._device])
+        match = self._PHYS_ADDR.search(out)
+        if not match or match.group(1) == "f.f.f.f":
+            return None  # not connected / no HPD
+        return match.group(1)
+
+    def _request_system_audio(self) -> None:
+        try:
+            phys = self._physical_address()
+            if phys is None:
+                log.warning("CEC: no valid physical address, not sending")
+                return
+            self._runner.run([
+                "cec-ctl", "-d", self._device, "--to", self._AUDIO_SYSTEM_LA,
+                "--system-audio-mode-request", f"phys-addr={phys}",
+            ])
+            log.info("CEC: system audio mode request sent (phys-addr %s)", phys)
+        except (subprocess.SubprocessError, OSError) as exc:
+            log.warning("CEC request failed: %s", exc)
+
+
+class CompositeIndicator:
+    """Fans one playing state out to several indicators."""
+
+    def __init__(self, indicators: list[PlayingIndicator]) -> None:
+        self._indicators = indicators
+
+    def set_playing(self, playing: bool) -> None:
+        for indicator in self._indicators:
+            indicator.set_playing(playing)
+
+    def close(self) -> None:
+        for indicator in self._indicators:
+            indicator.close()
+
+
 # ---- core ---------------------------------------------------------------------
 
 
@@ -182,6 +264,10 @@ def main() -> None:
     parser.add_argument("--card", default="vc4hdmi", help="ALSA card id for --source alsa")
     parser.add_argument("--api", default="http://localhost:3678", help="go-librespot API base URL")
     parser.add_argument("--pin", type=int, default=17, help="BCM GPIO number of the output")
+    parser.add_argument("--no-gpio", action="store_true", help="don't drive the GPIO line")
+    parser.add_argument("--cec", action="store_true",
+                        help="on playback start, wake the receiver via HDMI-CEC and switch to the Pi")
+    parser.add_argument("--cec-device", default="/dev/cec0")
     parser.add_argument("--interval", type=float, default=1.0, help="poll interval in seconds")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
@@ -194,9 +280,17 @@ def main() -> None:
     source: PlaybackSource = (
         AlsaPcmSource(args.card) if args.source == "alsa" else GoLibrespotStatusSource(args.api)
     )
+    indicators: list[PlayingIndicator] = []
+    if not args.no_gpio:
+        indicators.append(GpioIndicator(args.pin))
+    if args.cec:
+        indicators.append(CecSystemAudioIndicator(SubprocessRunner(), args.cec_device))
+    if not indicators:
+        parser.error("nothing to do: --no-gpio without --cec")
+
     monitor = PlaybackMonitor(
         source=source,
-        indicator=GpioIndicator(args.pin),
+        indicator=CompositeIndicator(indicators),
         poll_interval_s=args.interval,
     )
     signal.signal(signal.SIGTERM, monitor.stop)

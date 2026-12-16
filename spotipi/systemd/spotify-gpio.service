@@ -1,12 +1,12 @@
 [Unit]
 Description=Audio playing (any player) -> GPIO signal for Marantz bridge
-After=sound.target
+After=sound.target cec-playback.service
 
 [Service]
 User=philipp
 WorkingDirectory=/home/philipp
 Environment=LG_WD=/tmp
-ExecStart=/usr/bin/python3 /home/philipp/spotify_gpio.py --source alsa --card vc4hdmi --pin 17
+ExecStart=/usr/bin/python3 /home/philipp/spotify_gpio.py --source alsa --card vc4hdmi --pin 17 --cec
 Restart=always
 RestartSec=5
 
